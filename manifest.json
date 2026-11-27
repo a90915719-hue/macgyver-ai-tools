@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "맥가이버 AI 공구마켓 · 무재고 자동판매 시스템",
+  "short_name": "맥가이버 공구",
+  "description": "천안 맥가이버 마스터 × 에스디 이엔씨 공식 공구·자재 마켓 및 초기비용 0원 AI 무재고 자동판매·마진·직배송 통합 시스템",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
