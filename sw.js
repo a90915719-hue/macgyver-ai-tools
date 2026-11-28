@@ -1,4 +1,4 @@
-const CACHE_NAME = 'macgyver-ai-tools-v1';
+const CACHE_NAME = 'macgyver-ai-allmarket-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
