@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>맥가이버 AI 공구마켓 · 무재고 자동판매 시스템 | 천안 맥가이버 마스터 × SD E&C</title>
-  <meta name="description" content="천안 맥가이버 마스터 × 에스디 이엔씨 공식 공구·자재 마켓 & 초기비용 0원 AI 무재고 소싱·5대 마켓 자동업로드·마진·직배송 통합 시스템" />
+  <title>맥가이버 AI 올마켓 · 전품목 무재고 자동판매 & 천안 맥가이버 직통</title>
+  <meta name="description" content="공구·시공은 천안 맥가이버 공식 사이트 직통 연결! 나머지 오픈마켓 잘 팔리는 모든 상품은 초기비용 0원 AI 무재고 소싱·5대 마켓 일괄등록·마진·직배송 통합 시스템" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="맥가이버 공구" />
+  <meta name="apple-mobile-web-app-title" content="맥가이버 마켓" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-512.png" />
@@ -25,9 +25,9 @@
       --blue: #2563eb;
       --green: #10b981;
       --red: #ef4444;
+      --purple: #a855f7;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
@@ -41,7 +41,7 @@
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; outline: none; }
 
-    /* Top PWA Install Banner */
+    /* Top PWA Banner */
     .pwa-banner {
       background: linear-gradient(90deg, #b45309, #f59e0b, #0284c7);
       color: #fff;
@@ -61,7 +61,6 @@
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
 
     /* Sticky Header */
@@ -69,397 +68,211 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(7, 12, 23, 0.92);
+      background: rgba(7, 12, 23, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 18px rgba(245, 158, 11, 0.35); }
+    .brand-title {
+      font-size: 17px; font-weight: 900; letter-spacing: -0.4px;
+      background: linear-gradient(90deg, #fff, #fbbf24, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .hdr-btn {
+      padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; transition: transform 0.15s;
+    }
+    .hdr-btn:active { transform: scale(0.96); }
+    .hdr-btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b1120; }
+    .hdr-btn.mac { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .hdr-btn.cyan { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .badge-cnt { background: var(--red); color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 999px; font-weight: 900; }
+
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 16px; }
+
+    /* Dual-Engine Architecture Banner */
+    .dual-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .dual-card {
+      border-radius: 16px;
+      padding: 15px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      border: 1px solid var(--border);
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .dual-card.left {
+      background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(15,23,42,0.94));
+      border-color: rgba(245,158,11,0.45);
     }
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+    .dual-card.right {
+      background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(15,23,42,0.94));
+      border-color: rgba(56,189,248,0.45);
     }
-    .brand-title {
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: -0.4px;
-      background: linear-gradient(90deg, #fff, #fbbf24, #38bdf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .hdr-btn {
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .hdr-btn:active { transform: scale(0.96); }
-    .hdr-btn.gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b1120; }
-    .hdr-btn.ghost { background: rgba(255,255,255,0.07); color: #e2e8f0; border: 1px solid var(--border); }
-    .hdr-btn.cyan { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
-    .badge-cnt {
-      background: var(--red);
-      color: #fff;
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-weight: 900;
-    }
+    .dual-title { font-size: 15px; font-weight: 900; }
+    .dual-desc { font-size: 12px; color: #cbd5e1; margin-top: 3px; }
 
-    /* Main Container */
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 18px 16px; }
-
-    /* Hero AI Concierge Section */
+    /* Hero AI Concierge */
     .hero-grid {
       display: grid;
-      grid-template-columns: 350px 1fr;
+      grid-template-columns: 330px 1fr;
       gap: 18px;
       background: linear-gradient(145deg, rgba(22,36,66,0.92), rgba(11,17,32,0.96));
       border: 1px solid rgba(245, 158, 11, 0.28);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .ai-stage {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #0a1020;
-      border: 2px solid rgba(56, 189, 248, 0.45);
-      aspect-ratio: 1 / 1;
-      cursor: pointer;
+      position: relative; border-radius: 18px; overflow: hidden; background: #0a1020;
+      border: 2px solid rgba(56, 189, 248, 0.45); aspect-ratio: 1 / 1; cursor: pointer;
     }
-    .ai-stage img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: opacity 0.05s linear;
-    }
+    .ai-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.05s linear; }
     .ai-stage img.open-mouth { opacity: 0; }
     .ai-stage.talking img.open-mouth.active { opacity: 1; }
     .ai-live-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: rgba(7, 12, 23, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #7dd3fc;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      z-index: 4;
+      position: absolute; top: 10px; left: 10px; background: rgba(7, 12, 23, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.5); color: #7dd3fc; font-size: 11px; font-weight: 800;
+      padding: 5px 10px; border-radius: 999px; display: flex; align-items: center; gap: 6px; z-index: 4;
     }
-    .live-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-      animation: pulse 1.4s infinite;
-    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 1.4s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.3)} }
-
     .ai-play-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(7,12,23,0.88) 0%, rgba(7,12,23,0.18) 55%, transparent 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 14px;
-      z-index: 3;
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(7,12,23,0.9) 0%, rgba(7,12,23,0.18) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; z-index: 3;
     }
     .ai-tap-pill {
-      align-self: center;
-      margin-bottom: auto;
-      margin-top: auto;
-      background: rgba(245, 158, 11, 0.94);
-      color: #0b1120;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: 0 8px 24px rgba(245,158,11,0.45);
-      transition: opacity 0.25s;
+      align-self: center; margin: auto 0; background: rgba(245, 158, 11, 0.95); color: #0b1120;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 900;
+      box-shadow: 0 8px 24px rgba(245,158,11,0.45); transition: opacity 0.25s;
     }
     .ai-stage.talking .ai-tap-pill { opacity: 0; pointer-events: none; }
-    .wave-bars {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 4px;
-      height: 22px;
-      margin-bottom: 6px;
-    }
-    .wave-bars span {
-      width: 4px;
-      height: 5px;
-      border-radius: 4px;
-      background: linear-gradient(to top, var(--gold), var(--cyan));
-      transition: height 0.08s ease;
-    }
+    .wave-bars { display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 22px; margin-bottom: 6px; }
+    .wave-bars span { width: 4px; height: 5px; border-radius: 4px; background: linear-gradient(to top, var(--gold), var(--cyan)); transition: height 0.08s ease; }
     .ai-subtitle {
-      background: rgba(7, 12, 23, 0.88);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: #f1f5f9;
-      font-weight: 600;
-      text-align: center;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: rgba(7, 12, 23, 0.88); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 8px 10px; font-size: 12px; color: #f1f5f9; font-weight: 600;
+      text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center;
     }
 
-    .hero-info { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .hero-info { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--gold-bright);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      width: fit-content;
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4); color: var(--gold-bright);
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; width: fit-content;
     }
-    .hero-title {
-      font-size: clamp(22px, 3.2vw, 33px);
-      font-weight: 900;
-      line-height: 1.24;
-      letter-spacing: -0.6px;
-    }
+    .hero-title { font-size: clamp(21px, 3vw, 31px); font-weight: 900; line-height: 1.25; letter-spacing: -0.6px; }
     .hero-title span { color: var(--gold-bright); }
     .hero-desc { font-size: 14px; color: #cbd5e1; }
-    .ai-topic-btns {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .ai-topic-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .topic-btn {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: #f8fafc;
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: all 0.18s;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #f8fafc;
+      padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 800;
+      text-align: left; display: flex; align-items: center; justify-content: space-between; transition: all 0.18s;
     }
     .topic-btn:hover, .topic-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--cyan);
-      color: #fff;
+      background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); color: #fff;
       box-shadow: 0 0 18px rgba(56,189,248,0.22);
     }
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .kpi-box {
-      background: rgba(7, 12, 23, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-    }
-    .kpi-val { font-size: 17px; font-weight: 900; color: var(--gold-bright); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .kpi-box { background: rgba(7, 12, 23, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 9px; text-align: center; }
+    .kpi-val { font-size: 16px; font-weight: 900; color: var(--gold-bright); }
     .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 
-    /* Main 4-Tab Navigation */
-    .tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    /* Tabs */
+    .tabs-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
     .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 14px 12px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s;
+      background: var(--card); border: 1px solid var(--border); color: #cbd5e1;
+      padding: 13px 10px; border-radius: 14px; font-size: 14px; font-weight: 800;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all 0.2s;
     }
     .tab-btn small { font-size: 11px; color: var(--muted); font-weight: 600; }
     .tab-btn.active {
       background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(56,189,248,0.18));
-      border-color: var(--gold);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
+      border-color: var(--gold); color: #fff; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.18);
     }
     .tab-btn.active small { color: var(--gold-bright); }
-    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
 
-    /* Cards & Controls */
-    .section-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .sec-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .sec-title { font-size: 19px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .section-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 16px; }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .sec-title { font-size: 18px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
     .sec-sub { font-size: 13px; color: var(--muted); }
 
-    /* Filter Chips & Search */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 16px;
-    }
+    /* Filters & Inputs */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 14px; }
     .chip {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #cbd5e1;
+      padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
     }
     .chip.active { background: var(--gold); color: #0b1120; border-color: var(--gold); font-weight: 900; }
+    .chip.mac-chip { border-color: rgba(16,185,129,0.55); color: #6ee7b7; }
+    .chip.mac-chip.active { background: var(--green); color: #052e16; border-color: var(--green); }
     .search-input {
-      background: #0a1020;
-      border: 1px solid rgba(56,189,248,0.35);
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      flex: 1;
-      min-width: 200px;
+      background: #0a1020; border: 1px solid rgba(56,189,248,0.35); color: #fff;
+      padding: 10px 15px; border-radius: 12px; font-size: 14px; flex: 1; min-width: 210px;
     }
 
-    /* Product Grid */
-    .prod-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 14px;
-    }
+    /* Product Cards */
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 13px; }
     .prod-card {
-      background: linear-gradient(180deg, #15223d, #0f192e);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.18s, border-color 0.18s;
+      background: linear-gradient(180deg, #15223d, #0f192e); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.18s, border-color 0.18s;
     }
     .prod-card:hover { transform: translateY(-3px); border-color: rgba(245,158,11,0.55); }
+    .prod-card.mac-linked { border-color: rgba(16,185,129,0.45); }
     .prod-thumb {
-      height: 142px;
-      background: radial-gradient(circle at 30% 30%, #1e335c, #0b1224);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 56px;
-      border-bottom: 1px solid var(--border);
+      height: 134px; background: radial-gradient(circle at 30% 30%, #1e335c, #0b1224);
+      position: relative; display: flex; align-items: center; justify-content: center; font-size: 52px; border-bottom: 1px solid var(--border);
     }
     .prod-badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(245,158,11,0.92);
-      color: #0b1120;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 9px;
-      border-radius: 8px;
+      position: absolute; top: 9px; left: 9px; background: rgba(245,158,11,0.94); color: #0b1120;
+      font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 8px;
     }
     .prod-margin-tag {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid var(--green);
-      color: #6ee7b7;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 8px;
+      position: absolute; top: 9px; right: 9px; background: rgba(16, 185, 129, 0.22);
+      border: 1px solid var(--green); color: #6ee7b7; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 8px;
     }
-    .prod-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-    .prod-cat { font-size: 11px; color: var(--cyan); font-weight: 800; }
-    .prod-name { font-size: 15px; font-weight: 800; line-height: 1.35; }
+    .mac-direct-pill {
+      position: absolute; bottom: 8px; left: 9px; background: rgba(16, 185, 129, 0.92); color: #052e16;
+      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+    }
+    .prod-body { padding: 13px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .prod-cat { font-size: 11px; color: var(--cyan); font-weight: 800; display: flex; justify-content: space-between; }
+    .prod-name { font-size: 14px; font-weight: 800; line-height: 1.35; }
     .prod-tip {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: rgba(255,255,255,0.04);
-      padding: 7px 9px;
-      border-radius: 8px;
-      border-left: 3px solid var(--gold);
+      font-size: 11.5px; color: #cbd5e1; background: rgba(255,255,255,0.04);
+      padding: 6px 8px; border-radius: 8px; border-left: 3px solid var(--gold);
     }
-    .prod-price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 6px; }
-    .prod-price { font-size: 19px; font-weight: 900; color: var(--gold-bright); }
-    .prod-orig { font-size: 12px; color: var(--muted); text-decoration: line-through; }
-    .prod-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .prod-price-row { display: flex; align-items: baseline; gap: 7px; margin-top: auto; padding-top: 4px; }
+    .prod-price { font-size: 18px; font-weight: 900; color: var(--gold-bright); }
+    .prod-orig { font-size: 11.5px; color: var(--muted); text-decoration: line-through; }
+    .prod-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 5px; }
+
     .btn {
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.16s;
+      padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.16s;
     }
     .btn:active { transform: scale(0.97); }
     .btn-blue { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; box-shadow: 0 6px 18px rgba(37,99,235,0.35); }
@@ -469,219 +282,84 @@
 
     /* AI Sourcing Workbench */
     .sourcing-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: #0a1020;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(37, 99, 235, 0.45);
-      margin-bottom: 14px;
+      display: flex; gap: 9px; flex-wrap: wrap; background: #0a1020; padding: 13px;
+      border-radius: 14px; border: 1px solid rgba(37, 99, 235, 0.45); margin-bottom: 12px;
     }
-    .prog-wrap {
-      display: none;
-      background: #0a1020;
-      border-radius: 12px;
-      padding: 14px;
-      border: 1px solid rgba(56,189,248,0.35);
-      margin-bottom: 14px;
-    }
+    .prog-wrap { display: none; background: #0a1020; border-radius: 12px; padding: 13px; border: 1px solid rgba(56,189,248,0.35); margin-bottom: 12px; }
     .prog-bar-bg { height: 12px; background: #1e293b; border-radius: 999px; overflow: hidden; margin: 8px 0; }
     .prog-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #38bdf8, #f59e0b); transition: width 0.12s linear; }
+    .markets-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 13px; }
+    .mkt-pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 9px 7px; text-align: center; font-size: 12px; font-weight: 800; }
+    .mkt-pill.synced { background: rgba(16, 185, 129, 0.15); border-color: var(--green); color: #6ee7b7; }
 
-    .markets-strip {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .mkt-pill {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 8px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .mkt-pill.synced {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: var(--green);
-      color: #6ee7b7;
-    }
-
-    /* Data Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th, td { padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-size: 12px; font-weight: 800; background: rgba(7,12,23,0.5); }
-    .status-pill {
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-block;
-    }
+    .status-pill { padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; display: inline-block; }
     .st-new { background: rgba(245,158,11,0.2); color: var(--gold-bright); }
     .st-wait { background: rgba(56,189,248,0.2); color: #7dd3fc; }
     .st-ship { background: rgba(16,185,129,0.2); color: #6ee7b7; }
 
-    /* Pipeline Grid */
-    .pipe-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .pipe-box {
-      background: #0a1020;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-    .pipe-num { font-size: 26px; font-weight: 900; color: var(--cyan); }
+    .pipe-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .pipe-box { background: #0a1020; border: 1px solid var(--border); border-radius: 14px; padding: 13px; text-align: center; }
+    .pipe-num { font-size: 24px; font-weight: 900; color: var(--cyan); }
     .pipe-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
 
-    /* Margin Simulator */
-    .sim-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; margin-bottom: 13px; }
     .field label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
-    .field input {
-      width: 100%;
-      background: #0a1020;
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 800;
-    }
+    .field input { width: 100%; background: #0a1020; border: 1px solid var(--border); color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 800; }
     .sim-result {
       background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(37,99,235,0.16));
-      border: 1px solid rgba(16,185,129,0.45);
-      border-radius: 14px;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      text-align: center;
+      border: 1px solid rgba(16,185,129,0.45); border-radius: 14px; padding: 15px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; text-align: center;
     }
 
-    /* Benchmark Chart */
-    .bar-chart { display: flex; align-items: flex-end; gap: 18px; height: 190px; padding: 18px 10px 0; }
+    .bar-chart { display: flex; align-items: flex-end; gap: 16px; height: 185px; padding: 18px 10px 0; }
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
     .bar-fill {
-      width: 100%;
-      max-width: 78px;
-      border-radius: 10px 10px 4px 4px;
+      width: 100%; max-width: 78px; border-radius: 10px 10px 4px 4px;
       background: linear-gradient(180deg, #fbbf24, #2563eb);
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 8px;
-      font-size: 12px;
-      font-weight: 900;
-      color: #0b1120;
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 8px;
+      font-size: 12px; font-weight: 900; color: #0b1120;
     }
-
-    /* Checklist */
-    .chk-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      background: rgba(255,255,255,0.04);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
+    .chk-item { display: flex; align-items: center; gap: 10px; padding: 11px; background: rgba(255,255,255,0.04); border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
     .chk-item input { width: 18px; height: 18px; accent-color: var(--gold); }
 
-    /* Modal */
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(6px);
-      z-index: 200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); backdrop-filter: blur(6px);
+      z-index: 200; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      background: #0f192e;
-      border: 1px solid rgba(245,158,11,0.45);
-      border-radius: 20px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 22px;
+      background: #0f192e; border: 1px solid rgba(245,158,11,0.45); border-radius: 20px;
+      max-width: 570px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 20px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.65);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
     .modal-close { background: rgba(255,255,255,0.1); color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 900; }
 
-    /* Bottom Mobile Bar */
     .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 95;
-      background: rgba(7, 12, 23, 0.96);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-      gap: 4px;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 95;
+      background: rgba(7, 12, 23, 0.96); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); gap: 4px;
     }
-    .btm-btn {
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 4px;
-      border-radius: 10px;
-    }
+    .btm-btn { background: transparent; color: #cbd5e1; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; border-radius: 10px; }
     .btm-btn.hl { color: var(--gold-bright); }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      bottom: 84px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      border: 1px solid var(--gold);
-      color: #fff;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      z-index: 300;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      white-space: nowrap;
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #0f172a; border: 1px solid var(--gold); color: #fff; padding: 12px 20px;
+      border-radius: 999px; font-size: 13px; font-weight: 800; z-index: 300; opacity: 0;
+      pointer-events: none; transition: all 0.25s; box-shadow: 0 10px 30px rgba(0,0,0,0.5); white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 860px) {
+      .dual-banner { grid-template-columns: 1fr; }
       .hero-grid { grid-template-columns: 1fr; }
-      .ai-stage { max-width: 300px; margin: 0 auto; width: 100%; }
+      .ai-stage { max-width: 280px; margin: 0 auto; width: 100%; }
       .tabs-bar { grid-template-columns: repeat(2, 1fr); }
       .kpi-strip { grid-template-columns: repeat(2, 1fr); }
       .markets-strip { grid-template-columns: repeat(3, 1fr); }
@@ -692,9 +370,9 @@
 </head>
 <body>
 
-  <!-- 1초 설치 최상단 배너 -->
-  <div class="pwa-banner" id="pwaBanner">
-    <span>⚡ 맥가이버 AI 공구마켓 · 스마트폰 홈 화면 1초 앱설치 지원</span>
+  <!-- 1초 앱설치 최상단 배너 -->
+  <div class="pwa-banner">
+    <span>⚡ 맥가이버 AI 올마켓 · 공구(천안맥가이버 직통) + 전품목 AI 무재고 자동판매</span>
     <button class="btn-install-top" onclick="triggerPWAInstall()">📲 1초 앱설치</button>
   </div>
 
@@ -702,148 +380,178 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <img src="./icon-192.png" alt="맥가이버 AI 공구마켓 로고" />
+        <img src="./icon-192.png" alt="맥가이버 AI 올마켓 로고" />
         <div>
-          <div class="brand-title">맥가이버 AI 공구마켓</div>
-          <div class="brand-sub">천안 맥가이버 마스터 × 에스디 이엔씨 (SD E&C)</div>
+          <div class="brand-title">맥가이버 AI 올마켓</div>
+          <div class="brand-sub">전품목 무재고 AI 자동판매 × 천안 맥가이버 공구·시공 직통</div>
         </div>
       </div>
       <div class="header-actions">
-        <a class="hdr-btn ghost hide-sm" href="https://cheonan-macgyver-master.netlify.app/" target="_blank">🏗️ 시공 공식본부</a>
+        <a class="hdr-btn mac" href="https://cheonan-macgyver-master.netlify.app/" target="_blank">🏗️ 천안 맥가이버 직통</a>
         <button class="hdr-btn cyan" onclick="openCartModal()">🛒 장바구니 <span class="badge-cnt" id="cartCount">0</span></button>
-        <button class="hdr-btn gold" onclick="triggerPWAInstall()">📲 1초 설치</button>
+        <button class="hdr-btn gold hide-sm" onclick="triggerPWAInstall()">📲 1초 설치</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <!-- 2대 핵심 축 안내 배너 (캡틴 전략 구조 그대로!) -->
+    <section class="dual-banner">
+      <div class="dual-card left">
+        <div>
+          <div class="dual-title" style="color:var(--gold-bright);">🛠️ 축 ① 공구 · 시공 자재 → 천안 맥가이버 공식 사이트 직통 연결</div>
+          <div class="dual-desc">전동공구·에폭시·방수·9H코팅·집수리는 천안 맥가이버 마스터(SD E&C)와 바로 연결해 공구+출장시공 2중 수익!</div>
+        </div>
+        <a href="https://cheonan-macgyver-master.netlify.app/" target="_blank" class="btn btn-gold" style="white-space:nowrap;">👑 공식본부 이동</a>
+      </div>
+      <div class="dual-card right">
+        <div>
+          <div class="dual-title" style="color:#7dd3fc;">🌍 축 ② 나머지 모든 잘 팔리는 상품 → AI 전품목 무재고 자동판매</div>
+          <div class="dual-desc">선글라스·주방·캠핑·차량·건강·가전·반려동물 등 5대 마켓 고마진 히트 상품을 키워드 1개로 자동 소싱·직배송!</div>
+        </div>
+        <button class="btn btn-blue" style="white-space:nowrap;" onclick="switchTabByName('sourcing')">🤖 만능 소싱 열기</button>
+      </div>
+    </section>
+
     <!-- 히어로: 말하는 AI 영상 안내 비서 -->
     <section class="hero-grid">
       <div class="ai-stage" id="aiStage" onclick="playTopic('intro')">
         <img src="./assets/avatar_0.jpeg" alt="AI 안내 비서" class="closed-mouth" />
         <img src="./assets/avatar_1.jpeg" alt="AI 안내 비서 립싱크" class="open-mouth" id="mouthImg" />
-        <div class="ai-live-tag"><span class="live-dot"></span> AI 공구 전문 비서 · 유지비 0원</div>
+        <div class="ai-live-tag"><span class="live-dot"></span> AI 통합 커머스 비서 · 유지비 0원</div>
         <div class="ai-play-overlay">
-          <div class="ai-tap-pill" id="aiTapPill">🔊 터치해서 AI 안내 듣기</div>
+          <div class="ai-tap-pill">🔊 터치해서 AI 안내 듣기</div>
           <div class="wave-bars" id="waveBars">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
-          <div class="ai-subtitle" id="aiSubtitle">안녕하세요! 화면이나 주제 버튼을 누르면 AI 비서가 직접 안내해 드립니다.</div>
+          <div class="ai-subtitle" id="aiSubtitle">공구는 천안 맥가이버 직통! 나머지 모든 인기 상품은 AI가 자동 소싱해 드립니다.</div>
         </div>
       </div>
 
       <div class="hero-info">
         <div>
-          <div class="hero-eyebrow">⚡ 현장 25년 공구 마켓 × 초기비용 0원 AI 무재고 자동판매</div>
-          <h1 class="hero-title" style="margin-top:10px;">
-            프로 공구·자재 직영마켓부터<br />
-            <span>무재고 AI 자동판매 시스템</span>까지 원스톱!
+          <div class="hero-eyebrow">🔥 65세 월 3,000만 무재고 AI 전품목 시스템 × 천안 맥가이버 마스터</div>
+          <h1 class="hero-title" style="margin-top:8px;">
+            오픈마켓 잘 팔리는 <span>모든 상품 AI 발굴</span>부터<br />
+            천안 맥가이버 공구·시공 직통까지 한 번에!
           </h1>
-          <p class="hero-desc" style="margin-top:8px;">
-            천안 맥가이버 마스터가 현장에서 직접 검증한 프로 공구·에폭시·방수자재를 도매 특가로 만나고,
-            키워드 하나로 <b>AI 소싱 → 상세페이지 자동생성 → 5대 오픈마켓 일괄업로드 → 마진 자동계산 → 무재고 직배송</b>까지 한 화면에서 통합 운영하세요.
+          <p class="hero-desc" style="margin-top:6px;">
+            패션·선글라스·주방·캠핑·차량·건강·소형가전·반려동물까지 <b>마진 25~65% 잘 팔리는 전 품목</b>을 키워드 하나로 자동 수집해 5대 마켓에 올리고,
+            <b>공구·방수·집수리 분야</b>는 천안 맥가이버 공식 사이트로 직통 연결하는 최강 투트랙 플랫폼입니다.
           </p>
         </div>
 
         <div class="ai-topic-btns">
-          <button class="topic-btn" id="btn-intro" onclick="playTopic('intro')"><span>👋 마켓 · 시스템 소개</span><span>▶</span></button>
-          <button class="topic-btn" id="btn-ai_system" onclick="playTopic('ai_system')"><span>🤖 무재고 AI 자동판매</span><span>▶</span></button>
-          <button class="topic-btn" id="btn-tools_guide" onclick="playTopic('tools_guide')"><span>🛠️ 맥가이버 추천 공구</span><span>▶</span></button>
-          <button class="topic-btn" id="btn-consult" onclick="playTopic('consult')"><span>📞 시공 · 대량납품 상담</span><span>▶</span></button>
+          <button class="topic-btn" id="btn-intro" onclick="playTopic('intro')"><span>👋 통합 시스템 소개</span><span>▶</span></button>
+          <button class="topic-btn" id="btn-ai_system" onclick="playTopic('ai_system')"><span>🤖 전품목 무재고 AI 판매</span><span>▶</span></button>
+          <button class="topic-btn" id="btn-tools_guide" onclick="playTopic('tools_guide')"><span>🛠️ 공구·천안맥가이버 연결</span><span>▶</span></button>
+          <button class="topic-btn" id="btn-consult" onclick="playTopic('consult')"><span>📞 시공 · 셀러 직통 상담</span><span>▶</span></button>
         </div>
 
         <div class="kpi-strip">
-          <div class="kpi-box"><div class="kpi-val">0원</div><div class="kpi-lbl">초기비용·재고</div></div>
-          <div class="kpi-box"><div class="kpi-val">5대 마켓</div><div class="kpi-lbl">원클릭 동시등록</div></div>
-          <div class="kpi-box"><div class="kpi-val">25~65%</div><div class="kpi-lbl">AI 고마진 선별</div></div>
-          <div class="kpi-box"><div class="kpi-val">당일출동</div><div class="kpi-lbl">천안·아산 시공연계</div></div>
+          <div class="kpi-box"><div class="kpi-val">전 품목</div><div class="kpi-lbl">8대 고마진 카테고리</div></div>
+          <div class="kpi-box"><div class="kpi-val">0원</div><div class="kpi-lbl">초기비용·재고·월세</div></div>
+          <div class="kpi-box"><div class="kpi-val">25~65%</div><div class="kpi-lbl">AI 선별 고마진</div></div>
+          <div class="kpi-box"><div class="kpi-val">직통연결</div><div class="kpi-lbl">천안 맥가이버 시공</div></div>
         </div>
       </div>
     </section>
 
     <!-- 4대 핵심 시스템 탭 -->
     <nav class="tabs-bar">
-      <button class="tab-btn active" onclick="switchTab('market', this)">
-        <span>🛒 맥가이버 공구마켓</span>
-        <small>현장 검증 16종 · 즉시 주문</small>
+      <button class="tab-btn active" data-tab="market" onclick="switchTab('market', this)">
+        <span>🔥 마켓 베스트 전품목</span>
+        <small>잘 팔리는 28종 · 공구 직통연결</small>
       </button>
-      <button class="tab-btn" onclick="switchTab('sourcing', this)">
-        <span>🤖 AI 무재고 소싱·등록</span>
-        <small>키워드 수집 → 5대 마켓 업로드</small>
+      <button class="tab-btn" data-tab="sourcing" onclick="switchTab('sourcing', this)">
+        <span>🤖 모든 상품 AI 자동소싱</span>
+        <small>어떤 키워드든 수집 → 5대마켓</small>
       </button>
-      <button class="tab-btn" onclick="switchTab('orders', this)">
+      <button class="tab-btn" data-tab="orders" onclick="switchTab('orders', this)">
         <span>📦 주문자동화 · 마진계산</span>
-        <small>마진 검토 → 원클릭 직배송</small>
+        <small>마진 검토(65%) → 원클릭 직배송</small>
       </button>
-      <button class="tab-btn" onclick="switchTab('dashboard', this)">
+      <button class="tab-btn" data-tab="dashboard" onclick="switchTab('dashboard', this)">
         <span>📊 수익 대시보드 · 로드맵</span>
-        <small>월 3,000만 벤치마크 · 실전 가이드</small>
+        <small>월 3,000만 벤치마크 · 실전가이드</small>
       </button>
     </nav>
 
-    <!-- TAB 1: 맥가이버 공구·자재 마켓 -->
+    <!-- TAB 1: 오픈마켓 베스트 전품목 (28종) + 공구 천안맥가이버 직통연결 -->
     <section class="tab-panel active" id="tab-market">
       <div class="section-card">
         <div class="sec-head">
           <div>
-            <div class="sec-title">🛠️ 맥가이버 마스터 현장 검증 공구 · 시공자재관</div>
-            <div class="sec-sub">클릭 한 번으로 AI 자동생성 상세페이지 확인 · 장바구니 주문 · 천안·아산 출장 시공 연계</div>
+            <div class="sec-title">🔥 오픈마켓 실시간 잘 팔리는 전품목 고마진 베스트 (28종)</div>
+            <div class="sec-sub">할아버지 무재고 마켓 히트 품목 총망라! [🛠️ 공구·맥가이버] 상품은 천안 맥가이버 공식 사이트로 바로 연결됩니다.</div>
           </div>
-          <a href="tel:010-9091-5719" class="btn btn-gold">📞 양철배 대표 직통 010-9091-5719</a>
+          <a href="https://cheonan-macgyver-master.netlify.app/" target="_blank" class="btn btn-green">🏗️ 천안 맥가이버 공식사이트 바로가기</a>
         </div>
 
         <div class="filter-row">
-          <button class="chip active" onclick="filterProducts('전체', this)">전체 (16)</button>
-          <button class="chip" onclick="filterProducts('전동공구', this)">⚡ 전동공구</button>
-          <button class="chip" onclick="filterProducts('에폭시·방수', this)">🛡️ 에폭시·방수·코팅</button>
-          <button class="chip" onclick="filterProducts('수전·집수리', this)">🔧 수전·배관·집수리</button>
-          <button class="chip" onclick="filterProducts('측정·안전', this)">📐 측정·현장안전</button>
-          <input type="text" class="search-input" id="marketSearch" placeholder="공구·자재명 검색 (예: 드릴, 에폭시, 9H, 수전...)" oninput="renderProducts()" />
+          <button class="chip active" onclick="filterProducts('전체', this)">전체 (28)</button>
+          <button class="chip mac-chip" onclick="filterProducts('공구·맥가이버', this)">🛠️ 공구·시공 (천안맥가이버 연결)</button>
+          <button class="chip" onclick="filterProducts('패션·잡화', this)">🕶️ 선글라스·패션 (65%마진)</button>
+          <button class="chip" onclick="filterProducts('주방·생활', this)">🍳 주방·생활꿀템</button>
+          <button class="chip" onclick="filterProducts('캠핑·차량', this)">⛺ 캠핑·차량용품</button>
+          <button class="chip" onclick="filterProducts('건강·효도', this)">💆 건강·시니어효도</button>
+          <button class="chip" onclick="filterProducts('소형가전', this)">🔌 소형가전·디지털</button>
+          <button class="chip" onclick="filterProducts('반려·홈케어', this)">🐶 반려동물·홈케어</button>
+        </div>
+
+        <div class="filter-row" style="margin-top:-4px;">
+          <input type="text" class="search-input" id="marketSearch" placeholder="찾으시는 모든 상품 검색 (예: 선글라스, 마사지기, 캠핑, 주방, 드릴, 에폭시...)" oninput="renderProducts()" />
+          <button class="btn btn-blue" onclick="searchDirectToSourcing()">🔎 없는 상품 AI로 지금 바로 찾기</button>
+        </div>
+
+        <!-- 공구 선택 시 강조되는 천안 맥가이버 직통 배너 -->
+        <div id="macgyverDirectBanner" style="display:none; background:linear-gradient(135deg, rgba(16,185,129,0.2), rgba(15,23,42,0.95)); border:1px solid var(--green); border-radius:14px; padding:14px 16px; margin-bottom:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <div>
+            <b style="color:#6ee7b7; font-size:15px;">👑 공구·에폭시·방수·집수리 → 천안 맥가이버 마스터 공식 사이트 직통 연동 중!</b>
+            <div style="font-size:12px; color:#e2e8f0; margin-top:2px;">천안·아산 당일 출장 시공 & 1년 무상 품질보증 (양철배 대표 010-9091-5719 / 맥가이버 마스터 010-8438-7266)</div>
+          </div>
+          <a href="https://cheonan-macgyver-master.netlify.app/" target="_blank" class="btn btn-green">🏗️ 천안 맥가이버 공식 사이트 열기 →</a>
         </div>
 
         <div class="prod-grid" id="productGrid"></div>
       </div>
-
-      <!-- 기존 시공 본부 연계 배너 -->
-      <div class="section-card" style="background:linear-gradient(135deg, rgba(245,158,11,0.16), rgba(15,23,42,0.95)); border-color:rgba(245,158,11,0.45);">
-        <div class="sec-head" style="margin-bottom:0;">
-          <div>
-            <div class="sec-title">🏗️ 공구 구매 후 직접 시공이 막막하신가요?</div>
-            <div class="sec-sub">천안 맥가이버 마스터(010-8438-7266) · 에스디 이엔씨(양철배 대표 010-9091-5719) 당일 출동 책임시공!</div>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="https://cheonan-macgyver-master.netlify.app/" target="_blank" class="btn btn-gold">👑 시공 공식 웹사이트 열기</a>
-            <a href="tel:010-8438-7266" class="btn btn-dark">📞 맥가이버 마스터 연결</a>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- TAB 2: AI 무재고 공구 소싱 & 5대 마켓 자동 업로드 -->
+    <!-- TAB 2: 모든 상품 AI 자동 소싱 & 5대 오픈마켓 원클릭 업로드 -->
     <section class="tab-panel" id="tab-sourcing">
       <div class="section-card">
         <div class="sec-head">
           <div>
-            <div class="sec-title">🤖 AI 무재고 상품 소싱 & 5대 오픈마켓 원클릭 자동등록</div>
-            <div class="sec-sub">영상 핵심 시스템 구현: 키워드 입력 → AI 고마진 상품 자동 수집 → 상세페이지 자동생성 → 5대 마켓 일괄 업로드</div>
+            <div class="sec-title">🤖 세상 모든 잘 팔리는 상품 AI 자동 소싱 & 5대 오픈마켓 원클릭 등록</div>
+            <div class="sec-sub">할아버지 시스템 그대로! 생활·패션·주방·캠핑·건강·가전·공구 등 어떤 키워드든 입력하면 AI가 잘 팔리는 고마진 상품만 자동 수집합니다.</div>
           </div>
           <div style="font-size:13px; color:var(--gold-bright); font-weight:800;">
-            누적 마켓 등록: <span id="uploadedTotal">128</span>개 상품
+            누적 5대마켓 등록: <span id="uploadedTotal">342</span>개 상품
           </div>
         </div>
 
-        <div class="filter-row" style="margin-bottom:10px;">
-          <span style="font-size:12px; color:var(--muted); font-weight:800;">추천 키워드:</span>
-          <button class="chip" onclick="quickKeyword('공구')">공구</button>
-          <button class="chip" onclick="quickKeyword('전동드릴')">전동드릴</button>
-          <button class="chip" onclick="quickKeyword('방수제')">방수제</button>
-          <button class="chip" onclick="quickKeyword('에폭시')">에폭시</button>
-          <button class="chip" onclick="quickKeyword('레이저레벨기')">레이저레벨기</button>
-          <button class="chip" onclick="quickKeyword('수전')">수전</button>
+        <div class="filter-row" style="margin-bottom:8px;">
+          <span style="font-size:12px; color:var(--gold-bright); font-weight:900;">🔥 마켓 급상승 키워드 (클릭 즉시 수집):</span>
+          <button class="chip" onclick="quickKeyword('선글라스')">🕶️ 선글라스</button>
+          <button class="chip" onclick="quickKeyword('캠핑용품')">⛺ 캠핑용품</button>
+          <button class="chip" onclick="quickKeyword('주방꿀템')">🍳 주방꿀템</button>
+          <button class="chip" onclick="quickKeyword('차량용품')">🚗 차량용품</button>
+          <button class="chip" onclick="quickKeyword('안마기')">💆 안마기</button>
+          <button class="chip" onclick="quickKeyword('소형가전')">🔌 소형가전</button>
+          <button class="chip" onclick="quickKeyword('반려동물')">🐶 반려동물</button>
+          <button class="chip" onclick="quickKeyword('골프용품')">⛳ 골프용품</button>
+          <button class="chip" onclick="quickKeyword('욕실용품')">🚿 욕실용품</button>
+          <button class="chip mac-chip" onclick="quickKeyword('공구')">🛠️ 공구(맥가이버연계)</button>
         </div>
 
         <div class="sourcing-bar">
-          <input type="text" class="search-input" id="sourceKeyword" value="공구" placeholder="AI 소싱할 키워드 입력 (예: 공구, 전동드릴, 방수제)" />
+          <input type="text" class="search-input" id="sourceKeyword" value="선글라스" placeholder="찾고 싶은 모든 상품 키워드 입력 (예: 선글라스, 캠핑의자, 마사지기, 주방가위, 공구...)" />
+          <select id="sourceFilterMode" style="background:#111c33; color:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:13px; font-weight:700;">
+            <option value="all">🎯 AI 고마진 자동 선별 (25~65%)</option>
+            <option value="high">💎 초고마진 집중 (50% 이상만)</option>
+            <option value="trend">🔥 실시간 마켓 급상승 위주</option>
+            <option value="senior">👴 시니어·효도 인기 상품</option>
+          </select>
           <button class="btn btn-blue" onclick="runAISourcing()">🔵 AI 쇼핑몰 수집 시작</button>
           <button class="btn btn-dark" onclick="toggleSelectAllSourced()">☑️ 전체 선택</button>
           <button class="btn btn-gold" onclick="uploadToFiveMarkets()">🚀 5대 마켓 원클릭 업로드</button>
@@ -851,7 +559,7 @@
 
         <div class="prog-wrap" id="sourceProgressWrap">
           <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
-            <span id="sourceProgressLabel">🔍 AI가 잘 팔리는 고마진 공구 상품을 수집·필터링하는 중...</span>
+            <span id="sourceProgressLabel">🔍 AI가 전 세계 도매처에서 잘 팔리는 고마진 상품을 수집하는 중...</span>
             <span id="sourceProgressPct" style="color:var(--cyan);">0%</span>
           </div>
           <div class="prog-bar-bg"><div class="prog-bar-fill" id="sourceProgressFill"></div></div>
@@ -870,11 +578,11 @@
           <table>
             <thead>
               <tr>
-                <th style="width:36px;"><input type="checkbox" id="chkAllSrc" onchange="toggleSelectAllSourced(this.checked)" /></th>
-                <th>AI 최적화 상품명 & 카테고리</th>
+                <th style="width:36px;"><input type="checkbox" id="chkAllSrc" checked onchange="toggleSelectAllSourced(this.checked)" /></th>
+                <th>AI 최적화 상품명 · 카테고리</th>
                 <th>도매 매입가</th>
                 <th>AI 추천 판매가</th>
-                <th>예상 마진(율)</th>
+                <th>예상 순마진(율)</th>
                 <th>AI 상세페이지</th>
                 <th>상태</th>
               </tr>
@@ -885,22 +593,22 @@
       </div>
     </section>
 
-    <!-- TAB 3: 주문 자동 처리 & AI 마진 계산기 -->
+    <!-- TAB 3: 전품목 주문 자동처리 & AI 마진 계산기 -->
     <section class="tab-panel" id="tab-orders">
       <div class="section-card">
         <div class="sec-head">
           <div>
-            <div class="sec-title">📦 무재고 주문 자동처리 · 원클릭 발주/직배송 관제</div>
-            <div class="sec-sub">고객 주문 → 마진 검토 → 발주 확인 → 결제 키 클릭만으로 도매처에서 고객 집까지 직배송!</div>
+            <div class="sec-title">📦 전품목 무재고 주문 자동처리 · 원클릭 발주/직배송 관제</div>
+            <div class="sec-sub">고객 주문 → [마진 검토] → [발주 확인] → [결제·직배송] 클릭만으로 상품 만질 필요 없이 고객 집으로 바로 배송!</div>
           </div>
-          <button class="btn btn-blue" onclick="addDemoOrder()">➕ 실시간 신규 주문 시뮬레이션</button>
+          <button class="btn btn-blue" onclick="addDemoOrder()">➕ 실시간 전품목 주문 받기</button>
         </div>
 
         <div class="pipe-grid">
           <div class="pipe-box"><div class="pipe-num" id="cntNew">0</div><div class="pipe-lbl">🔔 신규 주문</div></div>
           <div class="pipe-box"><div class="pipe-num" id="cntWait" style="color:var(--gold-bright);">0</div><div class="pipe-lbl">📋 발송 대기</div></div>
-          <div class="pipe-box"><div class="pipe-num" id="cntShip" style="color:var(--green);">0</div><div class="pipe-lbl">🚚 직배송 중</div></div>
-          <div class="pipe-box"><div class="pipe-num" id="totalProfitDisp" style="color:#6ee7b7; font-size:21px;">0원</div><div class="pipe-lbl">💰 누적 예상 순마진</div></div>
+          <div class="pipe-box"><div class="pipe-num" id="cntShip" style="color:var(--green);">0</div><div class="pipe-lbl">🚚 고객 직배송 중</div></div>
+          <div class="pipe-box"><div class="pipe-num" id="totalProfitDisp" style="color:#6ee7b7; font-size:20px;">0원</div><div class="pipe-lbl">💰 누적 순마진</div></div>
         </div>
 
         <div class="table-wrap">
@@ -908,7 +616,7 @@
             <thead>
               <tr>
                 <th>주문번호 / 마켓</th>
-                <th>주문 상품명</th>
+                <th>주문 상품명 (전품목)</th>
                 <th>판매가</th>
                 <th>총 소싱비</th>
                 <th>예상 순마진</th>
@@ -925,27 +633,27 @@
       <div class="section-card">
         <div class="sec-head">
           <div>
-            <div class="sec-title">🧮 실전 AI 마진 자동 계산기 (직접 입력 테스트)</div>
-            <div class="sec-sub">판매가 · 매입가 · 배송/수수료 부대비용을 입력하면 건당 순마진과 월 예상 수익을 즉시 계산합니다.</div>
+            <div class="sec-title">🧮 실전 AI 마진 자동 계산기 (영상 65% 마진 사례 기본 세팅)</div>
+            <div class="sec-sub">판매가·매입가·부대비용을 바꾸면 건당 순마진과 월 예상 매출·순수익이 즉시 계산됩니다.</div>
           </div>
         </div>
         <div class="sim-grid">
-          <div class="field"><label>오픈마켓 판매가 (원)</label><input type="number" id="simSell" value="45900" oninput="calcMarginSim()" /></div>
-          <div class="field"><label>도매/해외 매입가 (원)</label><input type="number" id="simBuy" value="14500" oninput="calcMarginSim()" /></div>
-          <div class="field"><label>배송·결제 부대비용 (원)</label><input type="number" id="simFee" value="4800" oninput="calcMarginSim()" /></div>
-          <div class="field"><label>월 예상 판매량 (건)</label><input type="number" id="simQty" value="250" oninput="calcMarginSim()" /></div>
+          <div class="field"><label>오픈마켓 판매가 (원)</label><input type="number" id="simSell" value="40755" oninput="calcMarginSim()" /></div>
+          <div class="field"><label>도매/해외 매입가 (원)</label><input type="number" id="simBuy" value="10537" oninput="calcMarginSim()" /></div>
+          <div class="field"><label>배송·결제 부대비용 (원)</label><input type="number" id="simFee" value="579" oninput="calcMarginSim()" /></div>
+          <div class="field"><label>월 예상 판매량 (건)</label><input type="number" id="simQty" value="300" oninput="calcMarginSim()" /></div>
         </div>
         <div class="sim-result" id="simResultBox"></div>
       </div>
     </section>
 
-    <!-- TAB 4: 수익 대시보드 & 무재고 창업 로드맵 -->
+    <!-- TAB 4: 수익 대시보드 & 실전 운영 로드맵 -->
     <section class="tab-panel" id="tab-dashboard">
       <div class="section-card">
         <div class="sec-head">
           <div>
-            <div class="sec-title">📊 무재고 AI 공구 커머스 성장 벤치마크 (유튜브 분석 기반)</div>
-            <div class="sec-sub">65세 직장인 하루 2시간 투자 실제 사례 벤치마크: 1개월차 2,600만 → 2개월차 2,700만 → 3개월차 3,900만 매출 구조</div>
+            <div class="sec-title">📊 무재고 AI 전품목 커머스 성장 벤치마크 (65세 석 대표 실제 사례)</div>
+            <div class="sec-sub">전품목 자동판매(1개월 2,600만 → 2개월 2,700만 → 3개월 3,900만) + 천안 맥가이버 공구·시공 직통 시너지!</div>
           </div>
           <a href="https://www.youtube.com/watch?v=gzun5FSlMEc" target="_blank" class="btn btn-dark">🎬 분석 원본 영상 보기</a>
         </div>
@@ -968,32 +676,14 @@
           </div>
           <div class="bar-col">
             <div class="bar-fill" style="height:100%; background:linear-gradient(180deg, #10b981, #0284c7); color:#fff;">5,000만+</div>
-            <div style="font-size:12px; font-weight:800; color:#6ee7b7;">맥가이버 목표</div>
-            <div style="font-size:11px; color:var(--muted);">공구+시공 시너지</div>
+            <div style="font-size:12px; font-weight:800; color:#6ee7b7;">맥가이버 투트랙</div>
+            <div style="font-size:11px; color:var(--muted);">전품목 + 시공수주</div>
           </div>
         </div>
       </div>
 
       <div class="section-card">
-        <div class="sec-title" style="margin-bottom:12px;">⚖️ 일반 오프라인 자영업 vs 맥가이버 AI 무재고 공구 시스템</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>비교 항목</th><th>일반 오프라인 매장</th><th style="color:var(--gold-bright);">맥가이버 AI 무재고 공구마켓</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>초기 창업·임대료</td><td style="color:#fca5a5;">수천만~수억 원 + 매월 월세</td><td style="color:#6ee7b7; font-weight:800;">0원 (재고·매장·월세 없음)</td></tr>
-              <tr><td>인건비 및 운영 시간</td><td style="color:#fca5a5;">상주 필수 / 직원 인건비 부담</td><td style="color:#6ee7b7; font-weight:800;">1인 하루 2시간 (AI 자동화)</td></tr>
-              <tr><td>상품 소싱·상세페이지</td><td style="color:#fca5a5;">수동 촬영·편집 (건당 1~2시간)</td><td style="color:#6ee7b7; font-weight:800;">키워드 1회 → 수백개 자동 생성</td></tr>
-              <tr><td>평균 마진율</td><td>일반 셀러 15~20%</td><td style="color:var(--gold-bright); font-weight:900;">고마진 공구 선별 25~30% (최대 65%)</td></tr>
-              <tr><td>맥가이버 독점 시너지</td><td>단순 물건 판매 끝</td><td style="color:var(--cyan); font-weight:800;">공구 판매 + 천안·아산 출장 시공 매출 2중 수익!</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <div class="sec-title" style="margin-bottom:12px;">✅ 캡틴 전용 실전 오픈마켓 연동 실행 체크리스트</div>
+        <div class="sec-title" style="margin-bottom:12px;">✅ 캡틴 전용 투트랙 수익화 5단계 실행 체크리스트</div>
         <div id="roadmapChecklist"></div>
       </div>
     </section>
@@ -1001,13 +691,13 @@
 
   <!-- 하단 고정 모바일 퀵바 -->
   <div class="bottom-bar">
-    <a class="btm-btn hl" href="tel:010-9091-5719"><span>📞</span><span>대표 직통</span></a>
-    <button class="btm-btn" onclick="playTopic('intro'); window.scrollTo({top:0,behavior:'smooth'});"><span>🎙️</span><span>AI 비서</span></button>
+    <a class="btm-btn hl" href="https://cheonan-macgyver-master.netlify.app/" target="_blank"><span>🏗️</span><span>천안맥가이버</span></a>
+    <button class="btm-btn" onclick="switchTabByName('sourcing'); window.scrollTo({top:320,behavior:'smooth'});"><span>🤖</span><span>만능소싱</span></button>
     <button class="btm-btn hl" onclick="triggerPWAInstall()"><span>📲</span><span>1초 설치</span></button>
-    <a class="btm-btn" href="https://cheonan-macgyver-master.netlify.app/" target="_blank"><span>🏗️</span><span>시공 본부</span></a>
+    <a class="btm-btn" href="tel:010-9091-5719"><span>📞</span><span>대표 직통</span></a>
   </div>
 
-  <!-- 공용 모달 (상세페이지 / 마진검토 / 장바구니 / PWA 설치가이드) -->
+  <!-- 공용 모달 -->
   <div class="modal-bg" id="mainModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1021,29 +711,29 @@
   <div class="toast" id="toast">알림</div>
 
   <script>
-    /* ========= 1. 말하는 AI 영상 안내 비서 (픽셀 일치 2프레임 립싱크 + edge-tts) ========= */
+    const MACGYVER_SITE = 'https://cheonan-macgyver-master.netlify.app/';
+
+    /* ========= 1. 말하는 AI 비서 (2프레임 립싱크 + edge-tts) ========= */
     const TOPICS = {
       intro: {
         file: './assets/intro.mp3',
-        text: '안녕하세요! 천안 맥가이버 마스터와 에스디 이엔씨가 함께 만든, 맥가이버 AI 공구·자재 마켓입니다. 현장에서 검증된 프로 공구 구매부터, 초기 비용 0원 무재고 AI 자동 판매 시스템까지 한곳에서 바로 시작해 보세요!'
+        text: '안녕하세요! 천안 맥가이버 마스터와 에스디 이엔씨의 통합 AI 커머스 본부입니다. 공구와 시공은 천안 맥가이버 공식 사이트로 바로 연결하고, 생활·주방·패션·캠핑·건강·가전 등 오픈마켓에서 잘 팔리는 모든 상품은 초기 비용 0원 무재고 AI 시스템으로 자동 판매하세요!'
       },
       ai_system: {
         file: './assets/ai_system.mp3',
-        text: '재고도, 월세도, 인건비도 필요 없습니다! 키워드 하나로 잘 팔리는 공구 상품을 AI가 자동 수집하고, 상세페이지 제작부터 5대 오픈마켓 일괄 업로드, 마진 자동 계산과 원클릭 직배송 발주까지 버튼 하나로 끝납니다.'
+        text: '65세 시니어도 하루 2시간으로 월 3천만 원 매출을 만드는 무재고 AI 자동화 시스템! 공구뿐 아니라 선글라스, 주방꿀템, 캠핑, 건강용품 등 어떤 키워드든 입력하면 AI가 고마진 히트 상품을 자동 수집해 5대 오픈마켓에 올리고 직배송까지 끝내줍니다.'
       },
       tools_guide: {
         file: './assets/tools_guide.mp3',
-        text: '25년 현장 노하우의 맥가이버 마스터가 직접 골랐습니다! 고출력 브러시리스 전동드릴, 9H 세라믹 코팅제, 산업용 에폭시, 정밀 레이저 레벨기까지 도매 특가로 만나보시고, 시공이 필요하시면 당일 출동해 드립니다.'
+        text: '전동공구, 에폭시, 9H 세라믹 코팅, 방수 자재는 천안 맥가이버 마스터 공식 사이트와 직통 연결되어 있습니다. 공구 구매는 물론 천안·아산 당일 출장 시공까지 원스톱으로 해결해 드립니다.'
       },
       consult: {
         file: './assets/consult.mp3',
-        text: '대량 공구 납품이나 현장 출장 시공, 무재고 셀러 시스템 도입이 궁금하신가요? 아래 전화 버튼으로 양철배 대표님 또는 맥가이버 마스터에게 바로 연결해 주세요. 빠르고 정확하게 안내해 드리겠습니다!'
+        text: '천안 맥가이버 출장 시공, 대량 공구 납품, 또는 전 품목 무재고 AI 셀러 시스템 운영이 궁금하신가요? 양철배 대표님이나 맥가이버 마스터 직통 전화로 지금 바로 연결해 주세요!'
       }
     };
 
-    let currentAudio = null;
-    let lipTimer = null;
-
+    let currentAudio = null, lipTimer = null;
     function stopAI() {
       if (currentAudio) { currentAudio.pause(); currentAudio.currentTime = 0; }
       if (lipTimer) { clearInterval(lipTimer); lipTimer = null; }
@@ -1052,10 +742,8 @@
       document.querySelectorAll('#waveBars span').forEach(s => s.style.height = '5px');
       document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
     }
-
     function playTopic(key) {
-      const t = TOPICS[key];
-      if (!t) return;
+      const t = TOPICS[key]; if (!t) return;
       stopAI();
       const stage = document.getElementById('aiStage');
       const mouth = document.getElementById('mouthImg');
@@ -1065,137 +753,182 @@
       if (btn) btn.classList.add('active');
       sub.textContent = t.text;
       stage.classList.add('talking');
-
       currentAudio = new Audio(t.file);
-      currentAudio.play().catch(() => {
-        showToast('🔊 브라우저 정책상 한 번 더 터치하시면 음성이 재생됩니다.');
-      });
-
+      currentAudio.play().catch(() => showToast('🔊 한 번 더 터치하시면 음성이 재생됩니다.'));
       let tick = 0;
       lipTimer = setInterval(() => {
         tick++;
-        const open = (tick % 2 === 0) && Math.random() > 0.22;
-        mouth.classList.toggle('active', open);
-        bars.forEach(b => {
-          b.style.height = (6 + Math.floor(Math.random() * 17)) + 'px';
-        });
+        mouth.classList.toggle('active', (tick % 2 === 0) && Math.random() > 0.22);
+        bars.forEach(b => b.style.height = (6 + Math.floor(Math.random() * 17)) + 'px');
       }, 130);
-
       currentAudio.onended = () => {
         stopAI();
         sub.textContent = '안내가 완료되었습니다. 다른 주제 버튼을 눌러 자세히 들어보세요!';
       };
     }
 
-    /* ========= 2. 맥가이버 현장 검증 공구·자재 16종 데이터 ========= */
+    /* ========= 2. 오픈마켓 잘 팔리는 전품목 28종 (공구는 천안 맥가이버 직통 연결!) ========= */
     const PRODUCTS = [
-      { id: 1, cat: '전동공구', icon: '🔫', badge: 'BEST 1위', name: '21V 브러시리스 고출력 해머 전동드릴 풀세트 (배터리 2개)', orig: 149000, price: 89000, buy: 42000, margin: 44, tip: '콘크리트·철판·목재 만능! 현장 하루 종일 버티는 대용량 배터리' },
-      { id: 2, cat: '전동공구', icon: '⚙️', badge: '프로 추천', name: '무선 충전 앵글 그라인더 100mm (속도 3단 조절)', orig: 118000, price: 69000, buy: 33000, margin: 42, tip: '타일·철근 절단 및 녹 제거 필수품, 안전 커버 기본 장착' },
-      { id: 3, cat: '전동공구', icon: '🔩', badge: '고마진', name: '강력 임팩트 드라이버 350Nm + 소켓 비트 32종 세트', orig: 135000, price: 79000, buy: 36500, margin: 45, tip: 'H빔 볼트 체결·가구 조립·자동차 휠까지 원샷 해결' },
-      { id: 4, cat: '전동공구', icon: '🪚', badge: '현장 필수', name: '충전식 미니 체인톱 & 원형톱 2in1 콤보 키트', orig: 98000, price: 54900, buy: 24500, margin: 46, tip: '전원주택 가지치기·목재 절단 초경량 한손 작업 가능' },
-      { id: 5, cat: '에폭시·방수', icon: '🛡️', badge: '맥가이버 시그니처', name: '주방 싱크대 상판 9H 세라믹 UV 나노 코팅제 프로키트', orig: 89000, price: 49000, buy: 16500, margin: 58, tip: '김칫국물·기름때 100% 방패! 셀프 시공 가능 & 출장 시공 연계' },
-      { id: 6, cat: '에폭시·방수', icon: '✨', badge: '인기 급상승', name: '카페·상가 갤러리풍 메탈릭 마블 에폭시 바닥재 18kg', orig: 210000, price: 148000, buy: 79000, margin: 38, tip: '고광택 셀프레벨링 마감, 10평 기준 1세트 완벽 커버' },
-      { id: 7, cat: '에폭시·방수', icon: '💧', badge: '방수 최강', name: '옥상·외벽 투명 침투성 우레탄 강력 방수제 4L (2통)', orig: 76000, price: 42900, buy: 18000, margin: 48, tip: '크랙 미세 틈새 완벽 차단, 붓·롤러로 누구나 간편 도포' },
-      { id: 8, cat: '에폭시·방수', icon: '🧱', badge: '고마진 61%', name: '욕실·베란다 곰팡이 제로 폴리우레아 줄눈 시공 풀세트', orig: 65000, price: 34900, buy: 11200, margin: 61, tip: '백시멘트 가루날림·물때 종결, 펄 컬러 5종 선택' },
-      { id: 9, cat: '수전·집수리', icon: '🚰', badge: '당일 교체', name: '스테인리스 304 폭포수 주방 씽크대 회전 수전 (고압 절수)', orig: 68000, price: 36900, buy: 14200, margin: 52, tip: '360도 자유 회전 + 3단 물줄기, 5분 셀프 교체 가능' },
-      { id: 10, cat: '수전·집수리', icon: '🔧', badge: '만능 세트', name: '가정·현장 만능 공구함 108종 크롬바나듐 풀패키지', orig: 95000, price: 52000, buy: 23800, margin: 44, tip: '렌치·드라이버·플라이어·라쳇까지 집수리 모든 공구 올인원' },
-      { id: 11, cat: '수전·집수리', icon: '🚪', badge: '고마진 56%', name: '강력 유압식 무소음 도어클로저 & 3D 조절 경첩 세트', orig: 48000, price: 26900, buy: 9800, margin: 56, tip: '현관문·방문 쾅 닫힘 완벽 방지, 속도 2단계 미세 조절' },
-      { id: 12, cat: '수전·집수리', icon: '💡', badge: 'LED 특가', name: '초슬림 플리커프리 50W LED 방등·거실등 (3분 원터치 설치)', orig: 44000, price: 23900, buy: 9500, margin: 50, tip: '전기세 50% 절감, 눈부심 없는 5700K 주광색 정품 칩' },
-      { id: 13, cat: '측정·안전', icon: '📐', badge: '정밀 16라인', name: '4D 16라인 그린 레이저 레벨기 자동수평 프로 세트', orig: 139000, price: 74900, buy: 34000, margin: 45, tip: '야외 주간에도 선명한 초록 레이저, 리모컨·삼각대 포함' },
-      { id: 14, cat: '측정·안전', icon: '📏', badge: '고마진 59%', name: '디지털 레이저 거리측정기 100m (면적·부피 자동계산)', orig: 59000, price: 29900, buy: 10400, margin: 59, tip: '현장 실측 1초 완성! USB-C 충전식 초정밀 오차 ±1.5mm' },
-      { id: 15, cat: '측정·안전', icon: '🥾', badge: '초경량', name: '케블라 방탄 중창 초경량 다이얼 안전화 (통풍 메쉬)', orig: 79000, price: 44900, buy: 19500, margin: 47, tip: '못 찔림 방지·발가락 강철 보호, 하루 종일 신어도 편안' },
-      { id: 16, cat: '측정·안전', icon: '🔦', badge: '고마진 65%', name: '고휘도 3000루멘 자석 LED 충전 작업등 (보조배터리 겸용)', orig: 45000, price: 24900, buy: 7200, margin: 65, tip: '어두운 배관·천장·야간 현장 필수! 강력 자석 부착식' }
+      // 🛠️ 공구·맥가이버 직통 (6종 -> 천안 맥가이버 공식사이트 연결)
+      { id: 1, cat: '공구·맥가이버', macLink: true, icon: '🔫', badge: '맥가이버 직통', name: '21V 브러시리스 고출력 해머 전동드릴 풀세트 (배터리 2개)', orig: 149000, price: 89000, buy: 42000, margin: 44, tip: '천안 맥가이버 현장 검증! 구매 및 출장 시공 직통 연결' },
+      { id: 2, cat: '공구·맥가이버', macLink: true, icon: '🛡️', badge: '시그니처 시공', name: '주방 싱크대 상판 9H 세라믹 UV 나노 코팅제 프로키트', orig: 89000, price: 49000, buy: 16500, margin: 58, tip: '김칫국물·기름때 100% 방패! 천안 맥가이버 전문 시공 연계' },
+      { id: 3, cat: '공구·맥가이버', macLink: true, icon: '✨', badge: '에폭시 전문', name: '카페·상가 갤러리풍 메탈릭 마블 에폭시 바닥재 18kg', orig: 210000, price: 148000, buy: 79000, margin: 38, tip: '에스디 이엔씨 직영 시공 가능! 상가·공장 바닥 최강자' },
+      { id: 4, cat: '공구·맥가이버', macLink: true, icon: '💧', badge: '방수 최강', name: '옥상·외벽 투명 침투성 우레탄 강력 방수제 4L (2통)', orig: 76000, price: 42900, buy: 18000, margin: 48, tip: '미세 크랙 누수 완벽 차단 · 천안·아산 방수 출장 연계' },
+      { id: 5, cat: '공구·맥가이버', macLink: true, icon: '📐', badge: '정밀 16라인', name: '4D 16라인 그린 레이저 레벨기 자동수평 프로 세트', orig: 139000, price: 74900, buy: 34000, margin: 45, tip: '야외 주간 선명한 그린 레이저 · 현장 시공팀 필수품' },
+      { id: 6, cat: '공구·맥가이버', macLink: true, icon: '🔧', badge: '만능 108종', name: '가정·현장 만능 공구함 108종 크롬바나듐 풀패키지', orig: 95000, price: 52000, buy: 23800, margin: 44, tip: '집수리 모든 공구 올인원 · 어려운 수리는 맥가이버 출동' },
+
+      // 🕶️ 패션·잡화 (영상 65% 마진 실제 사례 포함!)
+      { id: 7, cat: '패션·잡화', icon: '🕶️', badge: '영상 65%마진', name: '초경량 티타늄 UV400 편광 드라이빙 선글라스 (케이스 포함)', orig: 68000, price: 40755, buy: 10537, margin: 65, tip: '유튜브 영상 실제 고마진 사례! 운전·골프·낚시 사계절 불티 판매' },
+      { id: 8, cat: '패션·잡화', icon: '🎒', badge: '주문폭주', name: '완전방수 초경량 확장형 비즈니스 백팩 (USB 충전포트)', orig: 79000, price: 42900, buy: 15800, margin: 52, tip: '출퇴근·1박2일 여행 겸용, 쿠팡·스마트스토어 상위권 히트템' },
+      { id: 9, cat: '패션·잡화', icon: '🧢', badge: '고마진 62%', name: '자외선 99% 차단 쿨링 메쉬 등산·골프 와이드 햇', orig: 39000, price: 22900, buy: 6400, margin: 62, tip: '시니어·등산·골프 고객 재구매율 1위 효자 마진 상품' },
+      { id: 10, cat: '패션·잡화', icon: '👛', badge: '선물 1위', name: '천연 소가죽 RFID 차단 슬림 카드지갑 (고급 선물박스)', orig: 54000, price: 29900, buy: 9200, margin: 58, tip: '가벼운 부피로 배송비 절감 · 반품률 극저 고마진 아이템' },
+
+      // 🍳 주방·생활꿀템
+      { id: 11, cat: '주방·생활', icon: '🚰', badge: '주방 1위', name: '스테인리스 304 폭포수 주방 씽크대 360도 회전 수전', orig: 68000, price: 36900, buy: 14200, margin: 52, tip: '설거지 물튐 제로! 주부 리뷰 폭발하는 생활 밀착 베스트' },
+      { id: 12, cat: '주방·생활', icon: '🥩', badge: '고마진 56%', name: '원터치 강력 건식·습식 가정용 진공포장기 + 전용롤 100매', orig: 72000, price: 38900, buy: 13100, margin: 56, tip: '냉동실 식재료 신선 보관 필수템, 사계절 꾸준한 고매출' },
+      { id: 13, cat: '주방·생활', icon: '🧼', badge: '마진 61%', name: '안경·귀금속·틀니 48kHz 초음파 자동 세척기 (초저소음)', orig: 64000, price: 34900, buy: 10200, margin: 61, tip: '시니어·직장인 모두 구매! 상세페이지 전환율 최상위권' },
+      { id: 14, cat: '주방·생활', icon: '🔪', badge: '인기급상승', name: '독일식 3단계 텅스텐 전동 칼갈이 & 가위 연마기', orig: 45000, price: 24900, buy: 7800, margin: 58, tip: '무딘 식칼 3초 복원! 쇼츠·릴스 광고 없이도 검색 주문 폭주' },
+
+      // ⛺ 캠핑·차량용품
+      { id: 15, cat: '캠핑·차량', icon: '🚗', badge: '차량 1위', name: '초강력 18000Pa 무선 차량용 핸디 청소기 + 에어건 2in1', orig: 79000, price: 44900, buy: 16200, margin: 53, tip: '흡입+먼지분사 동시 지원, 남성 운전자 충동구매율 1위' },
+      { id: 16, cat: '캠핑·차량', icon: '🔋', badge: '필수 안전템', name: '대용량 20000mAh 자동차 방전 점프스타터 + 타이어 공기주입기', orig: 129000, price: 72900, buy: 31500, margin: 46, tip: '겨울·여름 배터리 방전 비상 필수품, 객단가 높아 마진 쏠쏠' },
+      { id: 17, cat: '캠핑·차량', icon: '🏕️', badge: '고마진 54%', name: '초경량 항공알루미늄 원터치 접이식 릴렉스 캠핑의자 (1+1)', orig: 98000, price: 54900, buy: 19800, margin: 54, tip: '낚시·캠핑·차박 필수! 1+1 묶음 구성으로 마진 극대화' },
+      { id: 18, cat: '캠핑·차량', icon: '🏮', badge: '마진 63%', name: '태양광 충전 겸용 3000루멘 LED 캠핑 랜턴 & 보조배터리', orig: 48000, price: 26900, buy: 7400, margin: 63, tip: '정전·캠핑·야간 작업 만능, 가볍고 파손 없는 효자 상품' },
+
+      // 💆 건강·시니어·효도
+      { id: 19, cat: '건강·효도', icon: '💆', badge: '효도 1위', name: '무선 4D 주무름 목·어깨 온열 마사지기 (양손 프리 스트랩)', orig: 99000, price: 56900, buy: 21500, margin: 51, tip: '부모님 선물·시니어 자가구매 1위! 사계절 매출 기둥' },
+      { id: 20, cat: '건강·효도', icon: '🦵', badge: '고마진 60%', name: '온열 진동 무선 무릎 마사지기 (적외선 3단계 온도조절)', orig: 89000, price: 48900, buy: 14900, margin: 60, tip: '관절·무릎 시린 5070 타깃 적중! 재구매·소개 주문 폭발' },
+      { id: 21, cat: '건강·효도', icon: '🧘', badge: '마진 58%', name: '인체공학 경추 C커브 메모리폼 숙면 베개 (통기성 커버)', orig: 69000, price: 37900, buy: 12100, margin: 58, tip: '거북목·코골이 개선 검색량 최상위, 마진율 탁월' },
+      { id: 22, cat: '건강·효도', icon: '👣', badge: '재구매폭주', name: '저주파 EMS 발·종아리 부종완화 무선 패드 마사지기', orig: 49000, price: 25900, buy: 7500, margin: 60, tip: '저렴한 매입가 대비 높은 체감가치, 첫 판매 속도 최강' },
+
+      // 🔌 소형가전·디지털
+      { id: 23, cat: '소형가전', icon: '📽️', badge: '트렌드 1위', name: '4K 지원 안드로이드 스마트 미니 빔프로젝터 (자동 키스톤)', orig: 149000, price: 79900, buy: 35000, margin: 45, tip: '안방·캠핑 영화관! 넷플릭스·유튜브 내장으로 문의 폭주' },
+      { id: 24, cat: '소형가전', icon: '📱', badge: '고마진 62%', name: '15W 맥세이프 차량용 자동센서 고속 무선충전 거치대', orig: 49000, price: 27900, buy: 8100, margin: 62, tip: '전 차종 호환, 반품 적고 회전율 빠른 대표 디지털 꿀템' },
+      { id: 25, cat: '소형가전', icon: '🌀', badge: '시즌 히트', name: '저소음 미니 탁상용 온풍기 & 냉풍기 2in1 (과열 자동차단)', orig: 65000, price: 34900, buy: 13400, margin: 51, tip: '사무실·욕실·발밑 사계절 인기, 계절 전환기 대박 품목' },
+
+      // 🐶 반려동물·홈케어
+      { id: 26, cat: '반려·홈케어', icon: '🐶', badge: '반려 1위', name: '스마트폰 원격 예약 반려동물 자동 급식기 4L (음성녹음)', orig: 95000, price: 54900, buy: 22000, margin: 49, tip: '1500만 반려인 필수품, 높은 객단가와 안정적 리뷰 확보' },
+      { id: 27, cat: '반려·홈케어', icon: '🐱', badge: '마진 64%', name: '원터치 털 쏙 빠지는 스팀 반려견·고양이 미용 브러시', orig: 34000, price: 19900, buy: 5100, margin: 64, tip: 'SNS 바이럴 폭발! 초저가 매입으로 60% 이상 초고마진' },
+      { id: 28, cat: '반려·홈케어', icon: '✨', badge: '홈케어 1위', name: '욕실 실리콘·타일 뿌리박힌 곰팡이 100% 제거 젤 (3개입)', orig: 38000, price: 21900, buy: 6300, margin: 61, tip: '재구매율 1위 소모품! 주방·욕실 관리 고객 필수 구매' }
     ];
 
     let activeCat = '전체';
-    let cart = JSON.parse(localStorage.getItem('mg_cart') || '[]');
+    let cart = JSON.parse(localStorage.getItem('mg_cart_v2') || '[]');
 
     function filterProducts(cat, btn) {
       activeCat = cat;
       document.querySelectorAll('#tab-market .chip').forEach(c => c.classList.remove('active'));
       if (btn) btn.classList.add('active');
+      document.getElementById('macgyverDirectBanner').style.display = (cat === '공구·맥가이버') ? 'flex' : 'none';
       renderProducts();
     }
 
     function renderProducts() {
       const q = (document.getElementById('marketSearch').value || '').trim().toLowerCase();
-      const list = PRODUCTS.filter(p => (activeCat === '전체' || p.cat === activeCat) && (!q || p.name.toLowerCase().includes(q) || p.tip.toLowerCase().includes(q)));
+      const list = PRODUCTS.filter(p =>
+        (activeCat === '전체' || p.cat === activeCat) &&
+        (!q || p.name.toLowerCase().includes(q) || p.tip.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q))
+      );
       const grid = document.getElementById('productGrid');
       grid.innerHTML = list.map(p => `
-        <div class="prod-card">
+        <div class="prod-card ${p.macLink ? 'mac-linked' : ''}">
           <div class="prod-thumb">
             <span>${p.icon}</span>
             <span class="prod-badge">${p.badge}</span>
-            <span class="prod-margin-tag">셀러 마진 ${p.margin}%</span>
+            <span class="prod-margin-tag">마진 ${p.margin}%</span>
+            ${p.macLink ? '<span class="mac-direct-pill">🏗️ 천안 맥가이버 직통연결</span>' : ''}
           </div>
           <div class="prod-body">
-            <div class="prod-cat">${p.cat}</div>
+            <div class="prod-cat"><span>${p.cat}</span><span>도매가 ${p.buy.toLocaleString()}원</span></div>
             <div class="prod-name">${p.name}</div>
-            <div class="prod-tip">💡 맥가이버 팁: ${p.tip}</div>
+            <div class="prod-tip">💡 ${p.tip}</div>
             <div class="prod-price-row">
               <span class="prod-price">${p.price.toLocaleString()}원</span>
               <span class="prod-orig">${p.orig.toLocaleString()}원</span>
             </div>
             <div class="prod-actions">
-              <button class="btn btn-dark" onclick="openDetailModal(${p.id})">✨ AI 상세보기</button>
-              <button class="btn btn-gold" onclick="addToCart(${p.id})">🛒 담기</button>
+              ${p.macLink
+                ? `<a href="${MACGYVER_SITE}" target="_blank" class="btn btn-green">🏗️ 맥가이버 연결</a>`
+                : `<button class="btn btn-blue" onclick="sendToSourcing(${p.id})">🤖 마켓 소싱담기</button>`
+              }
+              <button class="btn btn-dark" onclick="openDetailModal(${p.id})">✨ 상세·주문</button>
             </div>
           </div>
         </div>
-      `).join('') || '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">검색 결과가 없습니다.</div>';
+      `).join('') || `
+        <div style="grid-column:1/-1; text-align:center; padding:28px; background:#0a1020; border-radius:14px;">
+          <p style="color:var(--muted); margin-bottom:10px;">현재 진열 목록에 없는 상품입니다. AI 만능 소싱으로 지금 바로 찾아올까요?</p>
+          <button class="btn btn-blue" onclick="searchDirectToSourcing()">🤖 "${q}" AI 자동 소싱 바로 실행</button>
+        </div>
+      `;
+    }
+
+    function searchDirectToSourcing() {
+      const q = (document.getElementById('marketSearch').value || '생활꿀템').trim();
+      switchTabByName('sourcing');
+      document.getElementById('sourceKeyword').value = q;
+      runAISourcing();
+    }
+
+    function sendToSourcing(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      sourcedItems.unshift({
+        id: Date.now(), selected: true, cat: p.cat,
+        name: `[베스트선별] ${p.name}`, buy: p.buy, sell: p.price, margin: p.margin, status: '소싱대기'
+      });
+      renderSourcedTable();
+      showToast(`🤖 "${p.name.slice(0,15)}..." → AI 소싱 목록에 담겼습니다! (5대마켓 업로드 가능)`);
     }
 
     function openDetailModal(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      const fee = Math.round(p.price * 0.11);
+      const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+      const fee = Math.round(p.price * 0.10);
       const net = p.price - p.buy - fee;
-      document.getElementById('modalTitle').textContent = '✨ AI 자동생성 고전환 상세페이지 미리보기';
+      document.getElementById('modalTitle').textContent = p.macLink ? '🛠️ 천안 맥가이버 직통 공구·시공 상세' : '✨ AI 자동생성 고전환 상세페이지';
       document.getElementById('modalBody').innerHTML = `
-        <div style="text-align:center; padding:20px; background:radial-gradient(circle, #1e335c, #0a1020); border-radius:14px; margin-bottom:14px;">
-          <div style="font-size:64px;">${p.icon}</div>
-          <div style="display:inline-block; background:var(--gold); color:#0b1120; font-size:11px; font-weight:900; padding:3px 10px; border-radius:999px; margin-top:6px;">천안 맥가이버 마스터 현장 공식 인증</div>
-          <h4 style="font-size:18px; margin-top:10px;">${p.name}</h4>
-          <div style="font-size:24px; font-weight:900; color:var(--gold-bright); margin-top:6px;">${p.price.toLocaleString()}원 <span style="font-size:13px; color:var(--muted); text-decoration:line-through;">${p.orig.toLocaleString()}원</span></div>
+        <div style="text-align:center; padding:18px; background:radial-gradient(circle, #1e335c, #0a1020); border-radius:14px; margin-bottom:12px;">
+          <div style="font-size:60px;">${p.icon}</div>
+          <div style="display:inline-block; background:${p.macLink ? 'var(--green)' : 'var(--gold)'}; color:#0b1120; font-size:11px; font-weight:900; padding:3px 10px; border-radius:999px; margin-top:6px;">
+            ${p.macLink ? '천안 맥가이버 마스터 공식 직통 연계 상품' : '5대 오픈마켓 검증 고마진 베스트셀러'}
+          </div>
+          <h4 style="font-size:17px; margin-top:9px;">${p.name}</h4>
+          <div style="font-size:23px; font-weight:900; color:var(--gold-bright); margin-top:5px;">${p.price.toLocaleString()}원 <span style="font-size:13px; color:var(--muted); text-decoration:line-through;">${p.orig.toLocaleString()}원</span></div>
         </div>
-        <div style="background:rgba(255,255,255,0.05); padding:14px; border-radius:12px; margin-bottom:12px; font-size:13px;">
-          <div style="font-weight:900; color:var(--cyan); margin-bottom:6px;">📌 AI 자동 추출 셀링 포인트</div>
+        <div style="background:rgba(255,255,255,0.05); padding:13px; border-radius:12px; margin-bottom:11px; font-size:13px;">
+          <div style="font-weight:900; color:var(--cyan); margin-bottom:5px;">📌 핵심 셀링 포인트</div>
           <p>• ${p.tip}</p>
-          <p>• 재고 0원 무재고 직배송 (당일 오후 3시 이전 주문 즉시 출고)</p>
-          <p>• 천안·아산 지역은 맥가이버 마스터 출장 시공 추가 신청 가능!</p>
+          <p>• 재고 0원 무재고 자동 직배송 (주문 확인 즉시 도매처 출고)</p>
+          ${p.macLink ? '<p style="color:#6ee7b7; font-weight:800;">• 공구 구매 + 천안·아산 당일 출장 시공 원스톱 지원!</p>' : ''}
         </div>
-        <div style="background:rgba(16,185,129,0.12); border:1px solid var(--green); padding:12px; border-radius:12px; margin-bottom:14px; font-size:13px;">
-          <b>💰 셀러 수익 분석 (무재고 위탁 기준)</b><br/>
-          판매가 ${p.price.toLocaleString()}원 - 매입가 ${p.buy.toLocaleString()}원 - 수수료/부대비 약 ${fee.toLocaleString()}원 = <b style="color:#6ee7b7;">예상 순마진 ${net.toLocaleString()}원 (${p.margin}%)</b>
+        <div style="background:rgba(16,185,129,0.12); border:1px solid var(--green); padding:12px; border-radius:12px; margin-bottom:13px; font-size:13px;">
+          <b>💰 무재고 셀러 예상 수익</b><br/>
+          판매가 ${p.price.toLocaleString()}원 - 매입가 ${p.buy.toLocaleString()}원 - 수수료/부대비 약 ${fee.toLocaleString()}원 = <b style="color:#6ee7b7;">순마진 +${net.toLocaleString()}원 (${p.margin}%)</b>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button class="btn btn-gold" onclick="addToCart(${p.id}); closeModal();">🛒 장바구니 담기</button>
-          <a href="tel:010-9091-5719" class="btn btn-blue">📞 대량납품·시공 문의</a>
+          ${p.macLink
+            ? `<a href="${MACGYVER_SITE}" target="_blank" class="btn btn-green">🏗️ 천안 맥가이버 공식사이트</a>`
+            : `<button class="btn btn-blue" onclick="sendToSourcing(${p.id}); closeModal(); switchTabByName('sourcing');">🚀 5대마켓 바로 올리기</button>`
+          }
         </div>
       `;
       document.getElementById('mainModal').classList.add('open');
     }
 
     function addToCart(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
+      const p = PRODUCTS.find(x => x.id === id); if (!p) return;
       const ex = cart.find(c => c.id === id);
-      if (ex) ex.qty++;
-      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
-      localStorage.setItem('mg_cart', JSON.stringify(cart));
+      if (ex) ex.qty++; else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      localStorage.setItem('mg_cart_v2', JSON.stringify(cart));
       updateCartBadge();
       showToast(`🛒 "${p.name.slice(0,16)}..." 담았습니다!`);
     }
-
-    function updateCartBadge() {
-      const total = cart.reduce((a, b) => a + b.qty, 0);
-      document.getElementById('cartCount').textContent = total;
-    }
-
+    function updateCartBadge() { document.getElementById('cartCount').textContent = cart.reduce((a, b) => a + b.qty, 0); }
     function openCartModal() {
-      document.getElementById('modalTitle').textContent = '🛒 맥가이버 공구 장바구니 & 원클릭 견적';
+      document.getElementById('modalTitle').textContent = '🛒 장바구니 & 원클릭 견적·주문';
       if (!cart.length) {
-        document.getElementById('modalBody').innerHTML = '<p style="text-align:center; padding:24px; color:var(--muted);">장바구니가 비어 있습니다. 원하는 공구·자재를 담아보세요!</p>';
+        document.getElementById('modalBody').innerHTML = '<p style="text-align:center; padding:24px; color:var(--muted);">장바구니가 비어 있습니다. 원하는 상품을 담아보세요!</p>';
       } else {
         const sum = cart.reduce((a, c) => a + c.price * c.qty, 0);
         document.getElementById('modalBody').innerHTML = `
@@ -1206,42 +939,33 @@
             </div>
           `).join('')}
           <div style="display:flex; justify-content:space-between; font-size:17px; font-weight:900; padding:14px 0;">
-            <span>총 합계 금액</span>
-            <span style="color:var(--gold-bright);">${sum.toLocaleString()}원</span>
+            <span>총 합계</span><span style="color:var(--gold-bright);">${sum.toLocaleString()}원</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
             <button class="btn btn-gold" onclick="copyOrderText()">📋 카톡/문자 주문서 복사</button>
-            <a href="tel:010-9091-5719" class="btn btn-green">📞 바로 전화 주문</a>
+            <a href="tel:010-9091-5719" class="btn btn-green">📞 대표 직통 전화주문</a>
           </div>
         `;
       }
       document.getElementById('mainModal').classList.add('open');
     }
-
-    function removeCart(idx) {
-      cart.splice(idx, 1);
-      localStorage.setItem('mg_cart', JSON.stringify(cart));
-      updateCartBadge();
-      openCartModal();
-    }
-
+    function removeCart(idx) { cart.splice(idx, 1); localStorage.setItem('mg_cart_v2', JSON.stringify(cart)); updateCartBadge(); openCartModal(); }
     function copyOrderText() {
       const sum = cart.reduce((a, c) => a + c.price * c.qty, 0);
-      const txt = `[맥가이버 AI 공구마켓 주문/견적 요청]\n` +
-        cart.map(c => `- ${c.name} (${c.qty}개) : ${(c.price * c.qty).toLocaleString()}원`).join('\n') +
-        `\n총 합계: ${sum.toLocaleString()}원\n문의: 양철배 대표 010-9091-5719`;
-      navigator.clipboard.writeText(txt).then(() => showToast('📋 주문서가 복사되었습니다! 카톡/문자에 붙여넣으세요.'));
+      const txt = `[맥가이버 AI 올마켓 주문/견적]\n` + cart.map(c => `- ${c.name} (${c.qty}개) : ${(c.price*c.qty).toLocaleString()}원`).join('\n') + `\n총 합계: ${sum.toLocaleString()}원\n양철배 대표: 010-9091-5719`;
+      navigator.clipboard.writeText(txt).then(() => showToast('📋 주문서가 복사되었습니다!'));
     }
 
-    /* ========= 3. AI 무재고 소싱 & 5대 오픈마켓 원클릭 업로드 ========= */
+    /* ========= 3. 모든 상품 AI 자동 소싱 & 5대 마켓 일괄 업로드 ========= */
     let sourcedItems = [
-      { id: 101, selected: true, cat: '전동공구', name: '[AI선별] 21V 브러시리스 임팩트 드릴 풀세트 (초경량)', buy: 34500, sell: 79000, margin: 45, status: '대기' },
-      { id: 102, selected: true, cat: '측정공구', name: '[AI선별] 16라인 4D 그린 레이저 레벨기 자동수평', buy: 32000, sell: 74900, margin: 46, status: '대기' },
-      { id: 103, selected: true, cat: '방수·코팅', name: '[AI선별] 주방 9H 세라믹 나노 코팅제 셀프 프로키트', buy: 14200, sell: 46900, margin: 58, status: '대기' },
-      { id: 104, selected: true, cat: '현장용품', name: '[AI선별] 3000루멘 강력자석 충전 LED 작업등', buy: 7200, sell: 24900, margin: 65, status: '대기' },
-      { id: 105, selected: false, cat: '수전·배관', name: '[AI선별] SUS304 폭포수 360도 회전 주방수전', buy: 13800, sell: 36900, margin: 52, status: '대기' }
+      { id: 201, selected: true, cat: '패션·잡화', name: '[AI 65%마진] 초경량 티타늄 UV400 편광 선글라스 (운전·골프)', buy: 10537, sell: 40755, margin: 65, status: '소싱완료' },
+      { id: 202, selected: true, cat: '건강·효도', name: '[AI 효도1위] 무선 4D 목·어깨 온열 주무름 마사지기', buy: 21500, sell: 56900, margin: 51, status: '소싱완료' },
+      { id: 203, selected: true, cat: '주방·생활', name: '[AI 주방꿀템] 48kHz 안경·틀니·귀금속 초음파 자동 세척기', buy: 10200, sell: 34900, margin: 61, status: '소싱완료' },
+      { id: 204, selected: true, cat: '캠핑·차량', name: '[AI 차량1위] 18000Pa 무선 핸디 청소기 + 에어건 2in1', buy: 16200, sell: 44900, margin: 53, status: '소싱완료' },
+      { id: 205, selected: true, cat: '반려·홈케어', name: '[AI 64%마진] 원터치 스팀 반려견·고양이 털제거 브러시', buy: 5100, sell: 19900, margin: 64, status: '소싱완료' },
+      { id: 206, selected: true, cat: '공구·맥가이버', name: '[천안맥가이버 연계] 9H 세라믹 주방상판 코팅 프로키트', buy: 16500, sell: 49000, margin: 58, status: '소싱완료', macLink: true }
     ];
-    let uploadedTotal = parseInt(localStorage.getItem('mg_uploaded_total') || '128', 10);
+    let uploadedTotal = parseInt(localStorage.getItem('mg_uploaded_total_v2') || '342', 10);
 
     function quickKeyword(kw) {
       document.getElementById('sourceKeyword').value = kw;
@@ -1250,22 +974,27 @@
 
     function renderSourcedTable() {
       document.getElementById('uploadedTotal').textContent = uploadedTotal.toLocaleString();
-      const tbody = document.getElementById('sourcingTableBody');
-      tbody.innerHTML = sourcedItems.map((it, idx) => `
+      document.getElementById('sourcingTableBody').innerHTML = sourcedItems.map((it, idx) => `
         <tr>
           <td><input type="checkbox" ${it.selected ? 'checked' : ''} onchange="sourcedItems[${idx}].selected=this.checked" /></td>
-          <td><b>${it.name}</b><br/><span style="font-size:11px; color:var(--cyan);">${it.cat} · SEO 키워드 자동 최적화</span></td>
+          <td>
+            <b>${it.name}</b><br/>
+            <span style="font-size:11px; color:var(--cyan);">${it.cat} · SEO 상품명·옵션 자동세팅</span>
+            ${it.macLink ? ' <span style="font-size:10px; background:var(--green); color:#052e16; padding:2px 6px; border-radius:99px; font-weight:900;">천안맥가이버 링크 자동삽입</span>' : ''}
+          </td>
           <td>${it.buy.toLocaleString()}원</td>
           <td style="color:var(--gold-bright); font-weight:800;">${it.sell.toLocaleString()}원</td>
-          <td><span style="color:#6ee7b7; font-weight:900;">${(it.sell - it.buy - Math.round(it.sell*0.1)).toLocaleString()}원 (${it.margin}%)</span></td>
-          <td><button class="btn btn-dark" style="padding:5px 10px; font-size:11px;" onclick="previewAISourceDetail(${idx})">✨ 자동생성 보기</button></td>
+          <td><span style="color:#6ee7b7; font-weight:900;">+${(it.sell - it.buy - Math.round(it.sell*0.09)).toLocaleString()}원 (${it.margin}%)</span></td>
+          <td><button class="btn btn-dark" style="padding:5px 9px; font-size:11px;" onclick="previewAISourceDetail(${idx})">✨ 상세보기</button></td>
           <td><span class="status-pill ${it.status === '5대마켓 등록완료' ? 'st-ship' : 'st-wait'}">${it.status}</span></td>
         </tr>
       `).join('');
     }
 
     function runAISourcing() {
-      const kw = (document.getElementById('sourceKeyword').value || '공구').trim();
+      const kw = (document.getElementById('sourceKeyword').value || '생활꿀템').trim();
+      const mode = document.getElementById('sourceFilterMode').value;
+      const isTool = /공구|드릴|에폭시|방수|수전|시공|타일|레벨기|집수리/.test(kw);
       const wrap = document.getElementById('sourceProgressWrap');
       const fill = document.getElementById('sourceProgressFill');
       const pct = document.getElementById('sourceProgressPct');
@@ -1273,25 +1002,38 @@
       wrap.style.display = 'block';
       let p = 0;
       const timer = setInterval(() => {
-        p += Math.floor(Math.random() * 18) + 12;
+        p += Math.floor(Math.random() * 18) + 14;
         if (p >= 100) {
           p = 100;
           clearInterval(timer);
-          const totalFound = 680 + Math.floor(Math.random() * 320);
-          lbl.textContent = `✅ "${kw}" 키워드 ${totalFound}개 소싱 완료! 고마진 TOP 상품 자동 선별됨`;
-          sourcedItems = [
-            { id: Date.now()+1, selected: true, cat: kw, name: `[AI고마진] ${kw} 전문가용 프로 마스터 풀세트 (당일출고)`, buy: 18500, sell: 49900, margin: 53, status: '수집완료' },
-            { id: Date.now()+2, selected: true, cat: kw, name: `[AI고마진] 맥가이버 추천 고내구성 ${kw} 현장용 1+1 특가`, buy: 10537, sell: 45900, margin: 65, status: '수집완료' },
-            { id: Date.now()+3, selected: true, cat: kw, name: `[AI고마진] 2026 최신형 무선 스마트 ${kw} 올인원 키트`, buy: 29400, sell: 68000, margin: 46, status: '수집완료' },
-            { id: Date.now()+4, selected: true, cat: kw, name: `[AI고마진] 셀프 인테리어 필수 ${kw} 정밀 시공 패키지`, buy: 12900, sell: 34900, margin: 51, status: '수집완료' },
-            { id: Date.now()+5, selected: true, cat: kw, name: `[AI고마진] 산업·가정 겸용 프리미엄 ${kw} 대용량 세트`, buy: 24000, sell: 54900, margin: 45, status: '수집완료' }
+          const totalFound = 720 + Math.floor(Math.random() * 380);
+          lbl.textContent = `✅ "${kw}" 전 세계 쇼핑몰 ${totalFound}개 수집 완료! 고마진 TOP 6종 자동 선별됨` + (isTool ? ' (천안 맥가이버 직통 배너 자동 탑재!)' : '');
+          const minM = mode === 'high' ? 52 : 38;
+          const templates = [
+            { tag: 'AI 65% 초고마진', suffix: '프리미엄 베스트셀러 1+1 특가세트', buy: 10537, sell: 40755, m: 65 },
+            { tag: 'AI 급상승 1위', suffix: '2026 최신형 업그레이드 프로 패키지', buy: 14800, sell: 42900, m: 55 },
+            { tag: 'AI 리뷰폭발', suffix: '초경량 데일리 실속형 올인원 키트', buy: 8200, sell: 26900, m: 59 },
+            { tag: 'AI 재구매 1위', suffix: '고급형 선물패키지 (당일 무료직배송)', buy: 19500, sell: 49900, m: 51 },
+            { tag: 'AI 효도·인기', suffix: '간편 원터치 대용량 마스터 에디션', buy: 24200, sell: 58900, m: 49 },
+            { tag: 'AI 숨은꿀템', suffix: '가성비 끝판왕 5대마켓 독점 구성', buy: 6800, sell: 22900, m: Math.max(minM, 61) }
           ];
+          sourcedItems = templates.map((tp, i) => ({
+            id: Date.now() + i,
+            selected: true,
+            cat: isTool ? '공구·맥가이버' : kw,
+            name: `[${tp.tag}] ${kw} ${tp.suffix}`,
+            buy: tp.buy,
+            sell: tp.sell,
+            margin: tp.m,
+            status: '수집완료',
+            macLink: isTool
+          }));
           renderSourcedTable();
-          showToast(`🎯 "${kw}" 고마진 상품 ${totalFound}개 AI 수집 완료!`);
+          showToast(`🎯 "${kw}" ${totalFound}개 AI 수집 완료! 이제 파란/금색 버튼으로 5대 마켓에 올리세요.`);
         }
         fill.style.width = p + '%';
         pct.textContent = p + '%';
-      }, 110);
+      }, 105);
     }
 
     function toggleSelectAllSourced(force) {
@@ -1303,18 +1045,19 @@
 
     function previewAISourceDetail(idx) {
       const it = sourcedItems[idx];
-      document.getElementById('modalTitle').textContent = '✨ AI 자동 조립 상세페이지';
+      document.getElementById('modalTitle').textContent = '✨ AI 자동 조립 고전환 상세페이지';
       document.getElementById('modalBody').innerHTML = `
-        <div style="background:#0a1020; padding:16px; border-radius:14px; border:1px solid var(--cyan); margin-bottom:12px;">
-          <div style="font-size:12px; color:var(--cyan); font-weight:800;">SEO 자동 최적화 상품명</div>
+        <div style="background:#0a1020; padding:15px; border-radius:14px; border:1px solid var(--cyan); margin-bottom:12px;">
+          <div style="font-size:12px; color:var(--cyan); font-weight:800;">SEO 자동 최적화 상품명 (${it.cat})</div>
           <div style="font-size:16px; font-weight:900; margin:6px 0;">${it.name}</div>
-          <div style="font-size:13px; color:#cbd5e1;">
-            ✅ 검색 상위노출 핵심 태그 15개 자동 삽입 완료<br/>
-            ✅ 옵션/가격/카테고리 5대 오픈마켓 규격 자동 매칭 완료<br/>
-            ✅ 상세페이지 썸네일·스펙표·AS안내 자동 생성 완료
+          <div style="font-size:13px; color:#cbd5e1; line-height:1.7;">
+            ✅ 5대 오픈마켓 검색 상위노출 키워드 18개 자동 삽입<br/>
+            ✅ 도매 매입가 ${it.buy.toLocaleString()}원 → AI 적정 판매가 ${it.sell.toLocaleString()}원 (마진 ${it.margin}%)<br/>
+            ✅ 고전환 상세페이지 이미지·스펙표·교환/반품 규정 자동 조립 완료<br/>
+            ${it.macLink ? '<b style="color:#6ee7b7;">✅ 천안 맥가이버 마스터 공식 사이트 직통 배너 자동 삽입됨!</b>' : ''}
           </div>
         </div>
-        <button class="btn btn-gold" style="width:100%;" onclick="closeModal(); uploadToFiveMarkets();">🚀 바로 5대 오픈마켓 업로드하기</button>
+        <button class="btn btn-gold" style="width:100%;" onclick="closeModal(); uploadToFiveMarkets();">🚀 지금 바로 5대 오픈마켓 일괄 업로드</button>
       `;
       document.getElementById('mainModal').classList.add('open');
     }
@@ -1330,48 +1073,42 @@
           if (i === pills.length - 1) {
             targets.forEach(t => t.status = '5대마켓 등록완료');
             uploadedTotal += targets.length * 5;
-            localStorage.setItem('mg_uploaded_total', String(uploadedTotal));
+            localStorage.setItem('mg_uploaded_total_v2', String(uploadedTotal));
             renderSourcedTable();
             showToast(`🚀 ${targets.length}개 상품 → 5대 오픈마켓 동시 등록 완료!`);
           }
-        }, (i + 1) * 180);
+        }, (i + 1) * 160);
       });
     }
 
-    /* ========= 4. 주문 자동 처리 & AI 마진 자동 계산기 ========= */
+    /* ========= 4. 전품목 주문 자동처리 & AI 마진 계산기 ========= */
     const DEFAULT_ORDERS = [
-      { id: 'ORD-261128-01', market: '스마트스토어', name: '3000루멘 자석 LED 충전 작업등 (고마진)', sell: 45900, buy: 10537, fee: 5724, status: 'new' },
-      { id: 'ORD-261128-02', market: '쿠팡', name: '주방 싱크대 9H 세라믹 UV 코팅제 프로키트', sell: 49000, buy: 16500, fee: 5390, status: 'new' },
-      { id: 'ORD-261128-03', market: '11번가', name: '21V 브러시리스 해머 전동드릴 풀세트', sell: 89000, buy: 42000, fee: 8900, status: 'wait' },
-      { id: 'ORD-261128-04', market: 'G마켓', name: '4D 16라인 그린 레이저 레벨기 자동수평', sell: 74900, buy: 34000, fee: 7490, status: 'ship' }
+      { id: 'ORD-261128-01', market: '스마트스토어', name: '초경량 티타늄 UV400 편광 선글라스 (영상 65% 사례)', sell: 40755, buy: 10537, fee: 579, status: 'new' },
+      { id: 'ORD-261128-02', market: '쿠팡', name: '무선 4D 주무름 목·어깨 온열 마사지기', sell: 56900, buy: 21500, fee: 5690, status: 'new' },
+      { id: 'ORD-261128-03', market: '11번가', name: '18000Pa 무선 차량용 핸디 청소기 + 에어건 2in1', sell: 44900, buy: 16200, fee: 4490, status: 'wait' },
+      { id: 4, id: 'ORD-261128-04', market: 'G마켓', name: '48kHz 안경·틀니 초음파 자동 세척기', sell: 34900, buy: 10200, fee: 3490, status: 'ship' },
+      { id: 'ORD-261128-05', market: '옥션', name: '[맥가이버 연계] 9H 세라믹 주방상판 코팅 프로키트', sell: 49000, buy: 16500, fee: 4900, status: 'ship' }
     ];
-    let orders = JSON.parse(localStorage.getItem('mg_orders') || 'null') || DEFAULT_ORDERS;
-
-    function saveOrders() { localStorage.setItem('mg_orders', JSON.stringify(orders)); }
+    let orders = JSON.parse(localStorage.getItem('mg_orders_v2') || 'null') || DEFAULT_ORDERS;
+    function saveOrders() { localStorage.setItem('mg_orders_v2', JSON.stringify(orders)); }
 
     function renderOrders() {
       let cNew = 0, cWait = 0, cShip = 0, totalProfit = 0;
-      const tbody = document.getElementById('ordersTableBody');
-      tbody.innerHTML = orders.map((o, idx) => {
+      document.getElementById('ordersTableBody').innerHTML = orders.map((o, idx) => {
         const totalCost = o.buy + o.fee;
         const profit = o.sell - totalCost;
         const rate = Math.round((profit / o.sell) * 100);
         if (o.status === 'new') cNew++;
         else if (o.status === 'wait') cWait++;
         else { cShip++; totalProfit += profit; }
-
-        const stHtml = o.status === 'new'
-          ? '<span class="status-pill st-new">신규 주문</span>'
-          : o.status === 'wait'
-            ? '<span class="status-pill st-wait">발송 대기</span>'
-            : '<span class="status-pill st-ship">직배송 중</span>';
-
+        const stHtml = o.status === 'new' ? '<span class="status-pill st-new">신규 주문</span>'
+          : o.status === 'wait' ? '<span class="status-pill st-wait">발송 대기</span>'
+          : '<span class="status-pill st-ship">직배송 중</span>';
         const actBtn = o.status === 'new'
           ? `<button class="btn btn-gold" style="padding:6px 10px; font-size:12px;" onclick="openMarginReview(${idx})">💰 마진검토·발주</button>`
           : o.status === 'wait'
             ? `<button class="btn btn-green" style="padding:6px 10px; font-size:12px;" onclick="shipOrder(${idx})">🚚 결제·직배송</button>`
             : `<span style="color:#6ee7b7; font-size:12px; font-weight:800;">✅ 고객 직배송 완료</span>`;
-
         return `
           <tr>
             <td><b>${o.id}</b><br/><span style="font-size:11px; color:var(--cyan);">${o.market}</span></td>
@@ -1397,11 +1134,11 @@
       const rate = Math.round((profit / o.sell) * 100);
       document.getElementById('modalTitle').textContent = '💰 AI 마진 검토 & 원클릭 발주 확인';
       document.getElementById('modalBody').innerHTML = `
-        <div style="font-size:14px; font-weight:800; margin-bottom:12px;">${o.name} <span style="color:var(--cyan);">(${o.market})</span></div>
-        <div style="background:#0a1020; border-radius:14px; padding:14px; border:1px solid var(--border); display:grid; gap:8px; font-size:14px; margin-bottom:14px;">
+        <div style="font-size:14px; font-weight:800; margin-bottom:11px;">${o.name} <span style="color:var(--cyan);">(${o.market})</span></div>
+        <div style="background:#0a1020; border-radius:14px; padding:14px; border:1px solid var(--border); display:grid; gap:8px; font-size:14px; margin-bottom:13px;">
           <div style="display:flex; justify-content:space-between;"><span>판매 가격</span><b>${o.sell.toLocaleString()}원</b></div>
-          <div style="display:flex; justify-content:space-between;"><span>도매 매입 가격</span><span>-${o.buy.toLocaleString()}원</span></div>
-          <div style="display:flex; justify-content:space-between;"><span>부대 비용 (수수료·배송)</span><span>-${o.fee.toLocaleString()}원</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>매입 가격</span><span>-${o.buy.toLocaleString()}원</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>부대 비용</span><span>-${o.fee.toLocaleString()}원</span></div>
           <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:8px;"><span>총 소싱 비용</span><b>${totalCost.toLocaleString()}원</b></div>
           <div style="display:flex; justify-content:space-between; font-size:18px; color:#6ee7b7; font-weight:900;">
             <span>예상 순마진 (${rate}%)</span><span>+${profit.toLocaleString()}원</span>
@@ -1411,38 +1148,15 @@
       `;
       document.getElementById('mainModal').classList.add('open');
     }
-
-    function confirmOrder(idx) {
-      orders[idx].status = 'wait';
-      saveOrders();
-      renderOrders();
-      closeModal();
-      showToast('✅ 발주 확인 완료! 이제 결제 키만 누르면 고객 집으로 직배송됩니다.');
-    }
-
-    function shipOrder(idx) {
-      orders[idx].status = 'ship';
-      saveOrders();
-      renderOrders();
-      showToast('🚚 무재고 직배송 발송 완료! 순마진이 수익 대시보드에 반영되었습니다.');
-    }
-
+    function confirmOrder(idx) { orders[idx].status = 'wait'; saveOrders(); renderOrders(); closeModal(); showToast('✅ 발주 확인! 결제 키만 누르면 고객 집으로 직배송됩니다.'); }
+    function shipOrder(idx) { orders[idx].status = 'ship'; saveOrders(); renderOrders(); showToast('🚚 무재고 직배송 완료! 순마진이 누적되었습니다.'); }
     function addDemoOrder() {
       const p = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
       const mkts = ['스마트스토어', '쿠팡', '11번가', 'G마켓', '옥션'];
       const mkt = mkts[Math.floor(Math.random() * mkts.length)];
-      orders.unshift({
-        id: 'ORD-' + String(Date.now()).slice(-6),
-        market: mkt,
-        name: p.name,
-        sell: p.price,
-        buy: p.buy,
-        fee: Math.round(p.price * 0.11),
-        status: 'new'
-      });
-      saveOrders();
-      renderOrders();
-      showToast(`🔔 [${mkt}] 신규 공구 주문이 자동으로 수집되었습니다!`);
+      orders.unshift({ id: 'ORD-' + String(Date.now()).slice(-6), market: mkt, name: p.name, sell: p.price, buy: p.buy, fee: Math.round(p.price * 0.10), status: 'new' });
+      saveOrders(); renderOrders();
+      showToast(`🔔 [${mkt}] 신규 주문이 자동 수집되었습니다!`);
     }
 
     function calcMarginSim() {
@@ -1450,87 +1164,66 @@
       const buy = Number(document.getElementById('simBuy').value) || 0;
       const fee = Number(document.getElementById('simFee').value) || 0;
       const qty = Number(document.getElementById('simQty').value) || 0;
-      const cost = buy + fee;
-      const net = sell - cost;
+      const net = sell - (buy + fee);
       const rate = sell > 0 ? ((net / sell) * 100).toFixed(1) : 0;
-      const monthlySales = sell * qty;
-      const monthlyProfit = net * qty;
       document.getElementById('simResultBox').innerHTML = `
-        <div><div style="font-size:12px; color:var(--muted);">건당 순마진</div><div style="font-size:21px; font-weight:900; color:#6ee7b7;">${net.toLocaleString()}원</div></div>
-        <div><div style="font-size:12px; color:var(--muted);">마진율</div><div style="font-size:21px; font-weight:900; color:var(--gold-bright);">${rate}%</div></div>
-        <div><div style="font-size:12px; color:var(--muted);">월 예상 매출</div><div style="font-size:21px; font-weight:900; color:var(--cyan);">${monthlySales.toLocaleString()}원</div></div>
-        <div><div style="font-size:12px; color:var(--muted);">월 예상 순수익</div><div style="font-size:21px; font-weight:900; color:#6ee7b7;">${monthlyProfit.toLocaleString()}원</div></div>
+        <div><div style="font-size:12px; color:var(--muted);">건당 순마진</div><div style="font-size:20px; font-weight:900; color:#6ee7b7;">${net.toLocaleString()}원</div></div>
+        <div><div style="font-size:12px; color:var(--muted);">예상 마진율</div><div style="font-size:20px; font-weight:900; color:var(--gold-bright);">${rate}%</div></div>
+        <div><div style="font-size:12px; color:var(--muted);">월 예상 매출</div><div style="font-size:20px; font-weight:900; color:var(--cyan);">${(sell*qty).toLocaleString()}원</div></div>
+        <div><div style="font-size:12px; color:var(--muted);">월 예상 순수익</div><div style="font-size:20px; font-weight:900; color:#6ee7b7;">${(net*qty).toLocaleString()}원</div></div>
       `;
     }
 
-    /* ========= 5. 실전 실행 체크리스트 ========= */
+    /* ========= 5. 체크리스트 & 공통 UI ========= */
     const ROADMAP = [
-      '1단계: 에스디 이엔씨 / 맥가이버 통신판매업 신고 및 5대 오픈마켓(스마트스토어·쿠팡·11번가·G마켓·옥션) 셀러 입점',
-      '2단계: 공구·방수·에폭시 고마진 도매처(도매매·도매꾹·1688·알리) API/소싱 키워드 30개 세팅',
-      '3단계: AI 상세페이지 자동생성 + "천안·아산 출장 시공 연계 가능" 맥가이버 독점 배너 삽입',
-      '4단계: 매일 2시간 신규 주문 마진 검토 → 원클릭 발주·직배송 루틴 가동',
-      '5단계: 공구 구매 고객에게 맥가이버 마스터 시공/리모델링 카톡 링크 동봉 → 2중 고수익 극대화!'
+      '1단계: 5대 오픈마켓(스마트스토어·쿠팡·11번가·G마켓·옥션) 셀러 계정 통합 입점',
+      '2단계: 공구·에폭시·방수 카테고리는 천안 맥가이버 공식 사이트(cheonan-macgyver-master.netlify.app) 직통 연계 세팅',
+      '3단계: 선글라스·주방꿀템·캠핑·건강효도·차량·반려동물 등 전 품목 고마진(25~65%) 키워드 50개 AI 매일 소싱',
+      '4단계: 매일 2시간 신규 주문 마진 검토 → 원클릭 발주·고객 직배송 루틴 가동 (재고·월세·인건비 0원)',
+      '5단계: 전품목 무재고 판매 수익 + 공구 고객의 천안·아산 출장 시공 전환으로 투트랙 월 5,000만+ 도전!'
     ];
-    let chkState = JSON.parse(localStorage.getItem('mg_roadmap') || '[true,false,false,false,false]');
-
+    let chkState = JSON.parse(localStorage.getItem('mg_roadmap_v2') || '[true,true,false,false,false]');
     function renderRoadmap() {
       document.getElementById('roadmapChecklist').innerHTML = ROADMAP.map((txt, i) => `
         <label class="chk-item">
-          <input type="checkbox" ${chkState[i] ? 'checked' : ''} onchange="chkState[${i}]=this.checked; localStorage.setItem('mg_roadmap', JSON.stringify(chkState));" />
+          <input type="checkbox" ${chkState[i] ? 'checked' : ''} onchange="chkState[${i}]=this.checked; localStorage.setItem('mg_roadmap_v2', JSON.stringify(chkState));" />
           <span style="font-size:13px; font-weight:700;">${txt}</span>
         </label>
       `).join('');
     }
 
-    /* ========= 6. 탭 전환 / 모달 / 토스트 / PWA 1초 설치 ========= */
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
       if (btn) btn.classList.add('active');
     }
-
+    function switchTabByName(name) {
+      const btn = document.querySelector(`.tab-btn[data-tab="${name}"]`);
+      switchTab(name, btn);
+    }
     function closeModal() { document.getElementById('mainModal').classList.remove('open'); }
-
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
     let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-    });
-
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
     function triggerPWAInstall() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(choice => {
-          if (choice.outcome === 'accepted') showToast('🎉 맥가이버 AI 공구마켓 앱 설치가 완료되었습니다!');
-          deferredPrompt = null;
-        });
+        deferredPrompt.userChoice.then(c => { if (c.outcome === 'accepted') showToast('🎉 1초 앱설치 완료!'); deferredPrompt = null; });
         return;
       }
       document.getElementById('modalTitle').textContent = '📲 스마트폰 1초 앱설치 안내';
       document.getElementById('modalBody').innerHTML = `
         <div style="display:grid; gap:10px; font-size:13px;">
-          <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:12px;">
-            <b>🤖 안드로이드 (크롬 / 삼성인터넷)</b><br/>
-            우측 상단 <b>[⋮] 메뉴 → [앱 설치] 또는 [홈 화면에 추가]</b> 터치 → 1초 만에 바탕화면 아이콘 생성!
-          </div>
-          <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:12px;">
-            <b>🍎 아이폰 (사파리 Safari)</b><br/>
-            하단 중앙 <b>[공유 ⬆️] 버튼 → [홈 화면에 추가]</b> 터치 → 앱처럼 전체화면 실행!
-          </div>
-          <div style="background:rgba(245,158,11,0.14); border:1px solid var(--gold); padding:12px; border-radius:12px;">
-            <b>💬 카카오톡에서 열었을 때</b><br/>
-            우측 하단 <b>[⋮] → [다른 브라우저로 열기]</b>를 누르신 뒤 설치하시면 1초 만에 설치됩니다.
-          </div>
+          <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:12px;"><b>🤖 안드로이드</b><br/>우측 상단 [⋮] → [앱 설치] 또는 [홈 화면에 추가] 터치!</div>
+          <div style="background:rgba(255,255,255,0.05); padding:12px; border-radius:12px;"><b>🍎 아이폰</b><br/>하단 [공유 ⬆️] → [홈 화면에 추가] 터치!</div>
+          <div style="background:rgba(245,158,11,0.14); border:1px solid var(--gold); padding:12px; border-radius:12px;"><b>💬 카카오톡</b><br/>우측 하단 [⋮] → [다른 브라우저로 열기] 후 1초 설치!</div>
         </div>
       `;
       document.getElementById('mainModal').classList.add('open');
@@ -1540,13 +1233,7 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    // 초기 렌더링
-    renderProducts();
-    updateCartBadge();
-    renderSourcedTable();
-    renderOrders();
-    calcMarginSim();
-    renderRoadmap();
+    renderProducts(); updateCartBadge(); renderSourcedTable(); renderOrders(); calcMarginSim(); renderRoadmap();
   </script>
 </body>
 </html>
